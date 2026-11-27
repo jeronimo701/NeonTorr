@@ -1265,8 +1265,9 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
                             if(runCatching{currentMedia?.let{NetworkSource.read(it)?.hash==hash}}.getOrDefault(false)==true&&viewing){engine.command("stop");leavePlayback();screen.dismiss()}else refresh()
                         }}.setNegativeButton("Отмена",null).show()
                 }
-                screen.rows(rows.map{row->DeckRow(row.optString("title",row.optString("hash")),size(row.optLong("torrent_size",-1)),actions=listOf("Удалить" to {remove(row)}))},
-                    {i->torrentFiles(c,rows[i]){screen.dismiss()}},{i->choose(rows[i].optString("title"),listOf("Выбрать файл","Удалить раздачу")){if(it==0)torrentFiles(c,rows[i]){screen.dismiss()}else remove(rows[i])}})
+                fun watch(row:JSONObject){screen.dismiss();torrentFiles(c,row)}
+                screen.rows(rows.map{row->DeckRow(row.optString("title",row.optString("hash")),size(row.optLong("torrent_size",-1)),actions=listOf("Смотреть" to {watch(row)},"Удалить" to {remove(row)}))},
+                    {i->watch(rows[i])},{i->screen.dismiss();choose(rows[i].optString("title"),listOf("Выбрать файл","Удалить раздачу")){if(it==0)watch(rows[i])else remove(rows[i])}})
                 if(!screen.isShowing)screen.show()
             }}
             screen.action("Обновить"){refresh()};refresh()
