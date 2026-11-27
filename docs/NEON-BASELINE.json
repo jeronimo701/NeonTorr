@@ -1,0 +1,2149 @@
+{
+  "source": "NeonPlayer 0.3.7",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "b9e6962e18d4173aefcc2acb884385ec45e6a90172a61245846a61e57faf572a"
+    },
+    {
+      "path": "ART-PROMPTS.md",
+      "sha256": "845faa2ea614033f7febf912742347482d9309371655c4c673960c2db5d4f540"
+    },
+    {
+      "path": "bootstrap.py",
+      "sha256": "b75aa4479a517e4d24d1bb29971b887d2a577436d192e90e1e55a09a562aef7b"
+    },
+    {
+      "path": "build.gradle",
+      "sha256": "b0aedba8166e66147d9f45f127946c4adb921f510045172114963c98f03bb293"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "f26a3e696d368278d01d39f0962a4cc8358189cb33ccf8629208696e3450f6ee"
+    },
+    {
+      "path": "gradle.properties",
+      "sha256": "fa078c27c9e4bde28a029d673875b028884505efa436b68cf60e1ac0be5b679b"
+    },
+    {
+      "path": "gradlew",
+      "sha256": "a3648413b47ef77af21d5ebc36c687c7d103aaef3e17f33de7d4f080a6f300a3"
+    },
+    {
+      "path": "gradlew.bat",
+      "sha256": "57931b17dd228e5c24dac90e815d0bf82477e831a4618dfab4136f5446b42a9f"
+    },
+    {
+      "path": "jac-conf-headers.txt",
+      "sha256": "53f982085426c3ea694629970df31274576d8368947c2ee9593494d323f92395"
+    },
+    {
+      "path": "jac-conf-response.txt",
+      "sha256": "2de2499f4e5f896995ee7ebaa527a39b75f520f98e12110ec6c156a2433dbe75"
+    },
+    {
+      "path": "jac-v1-headers.txt",
+      "sha256": "0198e0d089caa75601e9af8978a98b1115d1d92a52469823c99c1e54079ab3e2"
+    },
+    {
+      "path": "jac-v1-response.txt",
+      "sha256": "2de2499f4e5f896995ee7ebaa527a39b75f520f98e12110ec6c156a2433dbe75"
+    },
+    {
+      "path": "jac-v2-headers.txt",
+      "sha256": "53f982085426c3ea694629970df31274576d8368947c2ee9593494d323f92395"
+    },
+    {
+      "path": "jac-v2-response.txt",
+      "sha256": "2de2499f4e5f896995ee7ebaa527a39b75f520f98e12110ec6c156a2433dbe75"
+    },
+    {
+      "path": "JACRED-NOTES.md",
+      "sha256": "f8a3f3595c55e0154144e073a25d9abc2fe83b540e6652cbf66478972dfc7de3"
+    },
+    {
+      "path": "LSFG-RESEARCH.md",
+      "sha256": "da878fd76e4e3a989e3ab1c4b32f6efaf5ff0158c6a04ac080f9f97642184b41"
+    },
+    {
+      "path": "neon-right.png",
+      "sha256": "2ee19c57cd8ee34a7ab7ae1d44a670b81dca7dd67140c1076e87fab1c1d2b66b"
+    },
+    {
+      "path": "neon-window.png",
+      "sha256": "579246400624137479dc9f04dc5fc1ec87012252e8501623c548a62246a6595d"
+    },
+    {
+      "path": "README.md",
+      "sha256": "91a515a9161b96b1c050e79fc578e1d0485a5f3a4547d5cda6479854a73e3bbf"
+    },
+    {
+      "path": "REFERENCE-PLAYERS.md",
+      "sha256": "43d0a6d595d02fe1eeefa98e68fd998fb4f1c6beb283700334ac657504f65e94"
+    },
+    {
+      "path": "ROADMAP.md",
+      "sha256": "f2e0bd0ca126729b8418121eb87c90ba42ab565a97faab6f680ecdc0dca1f6e2"
+    },
+    {
+      "path": "settings.gradle",
+      "sha256": "f81a85ad815f87512e2f2cf16079da8cdc064af666edce7e2ea346c94a0f7452"
+    },
+    {
+      "path": "THIRD-PARTY.md",
+      "sha256": "6e38a586a8fe19d171c8b08b0690deb87d6343b19af4cbe383d24e680ff9dde8"
+    },
+    {
+      "path": "UPSTREAM-RELEASE.txt",
+      "sha256": "64f1fd4a21d3e4318c51b3c2519645e060b015cbdcf2eb50f210552a12024f33"
+    },
+    {
+      "path": "VALIDATION.md",
+      "sha256": "90a94f7d37c280ef3d12c561d8d6d9ed62c8d800a34ae535b4db2a80989913f8"
+    },
+    {
+      "path": "app/build.gradle",
+      "sha256": "83b575e0d3a061f4db8fe3cc68ab8f18d3c271aa606c06dd11ff26b0e2837c55"
+    },
+    {
+      "path": "docs/SETTINGS-TREE-0.3.6.md",
+      "sha256": "2b0c224a95d6541abd8bb84680befd5e0d131522c23205d49b7443a913658783"
+    },
+    {
+      "path": "docs/SETTINGS-TREE-0.3.7.md",
+      "sha256": "24510161976b9ccc047c7de081e995711772fa5a52151b5c6b7600eff3357579"
+    },
+    {
+      "path": "licenses/mpv-android-MIT.txt",
+      "sha256": "a618084dcea6a9a555571ffc1c7dd828eb40c20c8287dc3c3cbf5831ce72c506"
+    },
+    {
+      "path": "licenses/PC-SOURCES.json",
+      "sha256": "cce3642bc85259150b7cdffb84eb286c59620f1a3354aab914c5b2ac4d61e22d"
+    },
+    {
+      "path": "licenses/YTDLP-2026.11.23-SOURCE.txt",
+      "sha256": "f39f948b55ae7b11538657877cb44357f49d1a5cbf4e55c895eada5bf9ac0987"
+    },
+    {
+      "path": "tools/maven-proxy.init.gradle",
+      "sha256": "99031317b172692d2a97e2bec0ab98eb3ab088da5d959857d9e5ed833d107613"
+    },
+    {
+      "path": "tools/maven_proxy.py",
+      "sha256": "93fd57e29e3eb664858bb6cf03ea597dd197b83e5bbccdf24c890c4fcc47c056"
+    },
+    {
+      "path": "vendor/mpv-android-2026-09-17.apk",
+      "sha256": "a502ea6b6357d1e48a3134f9bd848484990cdda18836bd8445523538d0f4a887"
+    },
+    {
+      "path": "vendor/mpv-android-source.zip",
+      "sha256": "53446a665ee5231cc40a2e55133fbb625fe60786bbd94fac01d4300983fd2181"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/.gitignore",
+      "sha256": "fee895616385438b2640dec84c334fab389e96feefc2ff7b75c7ad06e71af703"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/build.gradle",
+      "sha256": "0288089ba9818cf2f4b06666bebf580ec9bb65c22b5306b2ee9143b74367f62d"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/gradle.properties",
+      "sha256": "78370b17ee3aa05f2673b0943eff6bfd73dd5974c3496b6d1f1173b187162e95"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/gradlew",
+      "sha256": "fb68debc1b1acf8ec55dc0d5e5495e1dedd0bd6b61f304bee61613eeb2bd9b92"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/LICENSE",
+      "sha256": "a618084dcea6a9a555571ffc1c7dd828eb40c20c8287dc3c3cbf5831ce72c506"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/README.md",
+      "sha256": "f3d3b65df75ce4f64714ac59c17836a68f36700db6dbeef226a0a16c051ca8f9"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/settings.gradle",
+      "sha256": "4b919cfffaed71637d1ee9c89f21f4247273e14eb8433afdcd0672eba906b41f"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/build.gradle",
+      "sha256": "3437197e884425841aa255e494582039d7eea01ba9325d8533474586f8edb7ae"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/proguard-rules.pro",
+      "sha256": "6d3b55f13c2131629bec0e445ff01187c45f68ad39d2af701b68ef0833af49d4"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/.gitignore",
+      "sha256": "ac5fb0d29a2962cdfb6750924a81264dde6bc5807cc84495ea4eb82fb7082737"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/buildall.sh",
+      "sha256": "4cf0d6cc6e106c3f235ab9fa0227b4ee4bf8788d3c66b086f8a626e72ccf85b7"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/download.sh",
+      "sha256": "e3ce82c0377e443e5ca00e6eeeae5c31249b65826f3776fed9951ae3a0f9e60a"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/README.md",
+      "sha256": "948e31bbae19252c9606022633894ed663d8d5496fdb3cf50c6cc94d7dbb0ce0"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/docs/default.css",
+      "sha256": "8e525671c379844b702359d11c1e2f67330c871f24c1f67a9a6233a9a13e5acb"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/docs/index.html",
+      "sha256": "84b7b94111420e1067a8206642faac8e31a960f84c29db809979277a977eb5fb"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/docs/intent.html",
+      "sha256": "291bd27e679f00b06b5bd540a890dddf8c24429d78276bae766dd213ee4b6ee3"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/docs/licenses.html",
+      "sha256": "70102f7e56fe7b90e8c38c096ca4e79ea9eb71b31bf00d61a9540ac3ed63581f"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/docs/prepare_artifacts.sh",
+      "sha256": "a7057692d8c9745bed371e3e52e94ebb6fe5fdb2caacb1e93964c14f946a481e"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/docs/print_releasenotes.sh",
+      "sha256": "0534ee9ffba6f95a8f8bad101d9075f069e9b6d16dc5782db5accebd775bd188"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/docs/privacy.html",
+      "sha256": "bf908c22fd3280d412a152455f1b1e6ba2c30f5c3bdf51a103192aee07be2fde"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/docs/release_process.md",
+      "sha256": "d16d67ceb466ca0e6fd9992a1410eabbe23b93a7057d542d9bd5144003bcaee4"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "70fa201501995e6f45c0c475def71093f8115849344c48322ca997cfddba8534"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/en-US/full_description.txt",
+      "sha256": "6ec6e2f73ee66e92f3fe26a34137cd45e0a3e419a8f7bb7f281d15851d21b576"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/en-US/short_description.txt",
+      "sha256": "d2635a971829792721a16ff7364191186004b7a8996ee92658b0ae35a7a80aeb"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/en-US/title.txt",
+      "sha256": "252406da209532420aacea8c0741086022a27b571565e1e296870d1ab54eaef9"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/es-ES/full_description.txt",
+      "sha256": "005a843b1257156cf52a2ebdc07819f03803761d8a696f11158b273482d0636f"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/es-ES/short_description.txt",
+      "sha256": "75db8eb8dc512b9e807f6a8b3d1af03329283a5e6e8b5e56b7189acecb21c3ed"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/et-EE/full_description.txt",
+      "sha256": "a9976e9e53558439c74e8c20cf7c58c3a1d2ae00b3ec0b07c113dc94325f985a"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/et-EE/short_description.txt",
+      "sha256": "dcf711ac7170858da5a686a4488c95d3dafcaafc687cf77553861b617dd18cbd"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/fa-IR/full_description.txt",
+      "sha256": "64a8a401683d317cb49b252c3706ee2baed055eacc0a56b96a670d81344fb94d"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/fa-IR/short_description.txt",
+      "sha256": "bbe195b1df455dd59b929e92496217d0178f9153f669e66963ff9f8b1f062c87"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/fa-IR/title.txt",
+      "sha256": "feb687d8cf9f4ab457ad3e33b66d71e9d96fad5bbe1e9fab0c34196e7cf63388"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/it-IT/full_description.txt",
+      "sha256": "7c78e6ebdc1e6e7f8553a0f9c4755d56615cc29bf4bbcbf4700fc158782fffb8"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/it-IT/short_description.txt",
+      "sha256": "d59e5893514163631cea4417d7bb2cdb9b5f8900bc1c901e49265cc1d962f7d7"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/nl-NL/full_description.txt",
+      "sha256": "3eecd79eb76861fb810978c870393483fa10d1752817c215a72f471da2db9c64"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/nl-NL/short_description.txt",
+      "sha256": "af93b86bd6a2ff99194b64e072479b09feb59b9faf9f8c51d304cee2deefd957"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/pl-PL/full_description.txt",
+      "sha256": "f57395137790e66cfaa3566e54bf22e4704a9d849be81a8298beb563140577f7"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/pl-PL/short_description.txt",
+      "sha256": "3418c15b53fdf889c3c3cf04c25aae4368c4baee074f4020872d9782a631d345"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/ru-RU/full_description.txt",
+      "sha256": "06f5e2a1f814fefcef106bb4eaa2bdaa1c6030cc4e453052a01c0552ade2b4f4"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/ru-RU/short_description.txt",
+      "sha256": "1f99986f1f5ef329c38d52be6f9a891b90276fd33ff9e2f3dd885d270228e83f"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/tr-TR/full_description.txt",
+      "sha256": "e207c486821e0b170cc8e9f4c1dffe758a2ef064038466679d324ee36a6a3808"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/tr-TR/short_description.txt",
+      "sha256": "6a7c936769d99e55a6c208749cc379e34f0b001aad848d177612a02f3be0074d"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/zh-CN/full_description.txt",
+      "sha256": "3333ed33f7689661c16435e5b4e4020a21c98d3b2df7280e6a14d6bfaedde9f4"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/zh-CN/short_description.txt",
+      "sha256": "d696c35df87990b35ab8b9658046216d819106c915339306350d9a963dfd86f1"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/en-US/images/icon.png",
+      "sha256": "ddec9a4b9d22f8274643b5b141408b9209784c423c90af1de816a47c54a4aa82"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/en-US/images/tvBanner.png",
+      "sha256": "93e257451df9250d24a2e9ec2db96d97e1db4be07e87eb52b38a3b79b2d409d2"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg",
+      "sha256": "0266c6a263f00c920e6097ac4c2d14ccaa7bd86e940438b5ff494a8d3aefbcf7"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+      "sha256": "461426a4a3cc531748c77349a56e9169cbb5e54a2b50a48f25ebb1b180fa5c31"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+      "sha256": "36e45066b3042386a3b4ac07e37dff9b01b670425d345518bdbf9789822ef3cf"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/en-US/images/tenInchScreenshots/1.jpg",
+      "sha256": "ee49a53eaaa53c0377c99b54bf6fbd81df3a7e7d890f366d03e2bd8a6c0ddc06"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/en-US/images/tenInchScreenshots/2.png",
+      "sha256": "15666fe5e7880b5d2aeb9657d8861aa140ee7ac10a31fa3cc3703100ea8a2d34"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/fastlane/metadata/android/en-US/images/tenInchScreenshots/3.png",
+      "sha256": "d87663e9030a519115c1a27f54ef71d844a00a6dfc7b98562e5099de13143e09"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/include/ci.sh",
+      "sha256": "bc48bec00b246b2ccc77682ea367c06e9af49480821d0cb3b8f42746254c4a24"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/include/depinfo.sh",
+      "sha256": "fb1fce0b17b0b1335e9b5b08a85053e0f7dbaeb8c4129c118ac11b9a64da24db"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/include/download-deps.sh",
+      "sha256": "6726bc49b310a965ca4161298e7b6150fe0aa9c55861a15d40c459903bbade34"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/include/download-sdk.sh",
+      "sha256": "dcff6683bbc3077f00d0a63107d951e0ad485186d29fe91a5302cfe2c027772c"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/include/path.sh",
+      "sha256": "b7869b3d5ec68ab3018579d5fe7b194512a7aa410f37798f46849bbd4c3709ff"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/curl.sh",
+      "sha256": "9b3a9f5c94db6c346b5ec4ee94a2df6e3b158576433c94641d25bb5e35f466c9"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/dav1d.sh",
+      "sha256": "8717a693b35c5e6100917f9d4dcca5d589c39fec431ff32f09989187b5b2785a"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/ffmpeg.sh",
+      "sha256": "3d6693d3ef359437ca54cabaadb973901a95198d4d917a4438d8bf285af3f6fe"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/fontconfig.sh",
+      "sha256": "8506836424e3b5ea329a8138b9db5fff2ee844883458fe4531398e805ae873e9"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/freetype2.sh",
+      "sha256": "7106e47146cd38ab345bbe1c2e76a2823d8e385728b5ac10ae99a6c1534f97a3"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/fribidi.sh",
+      "sha256": "133bc90a43e5ed52049450c690d1e441250354b5ae6f877edae4e579d2081e31"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/harfbuzz.sh",
+      "sha256": "35c1d28835920de6b9e69f00164eae7a3d14987e71fb8871acb0e1bac075c1b2"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/libass.sh",
+      "sha256": "030fa9e5893ae3cea8d3dbb1ac35846a26047b4552363c1a8252c259722e6b74"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/libplacebo.sh",
+      "sha256": "7cd7f3a6c9f7da6176be5bfc0c6d3c0be39ea5582919f3b6dd2ddb82a6342953"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/libxml2.sh",
+      "sha256": "c1ae9c57f149501539a82348fa07bda1bd83784038835db37280311c9af8649f"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/lua.sh",
+      "sha256": "111bc1f7fd28231b926b9c8f55e7b5b99d57c18832a536f387b0f8828ccc37c8"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/mbedtls.sh",
+      "sha256": "b5ec1bbf8ff077c4d1a97f07b4c8c2d42320586f245286a643b1a3e654ad8b12"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/mpv-android.sh",
+      "sha256": "33fd2e40e11c45dc3ebd92f6b1bca51aba79339e31abdfc4545cab280fd5e95c"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/mpv.sh",
+      "sha256": "043338c15fbbd79e505a7f96c3436fc6ba16f81e4cbd41351742e2d65f632853"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/buildscripts/scripts/unibreak.sh",
+      "sha256": "97748c6438623f0dc48f20cbee500cfbda2a3de361db453a9e911a9b58af5805"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/allstorage/AndroidManifest.xml",
+      "sha256": "26eafe85019e78b4fb44958fb209615a7fbedf0e29134e8457476c3becd66a59"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/debug/AndroidManifest.xml",
+      "sha256": "d46c0a33e35fb85f31c776c52e0e77d15fd3c7e322c88799c54cf368efc10522"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/default/AndroidManifest.xml",
+      "sha256": "9e8c9a94aed7679d5942ba8f5fcd8c6368dbc2403bd3747387fe0dcccd26fa14"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/AndroidManifest.xml",
+      "sha256": "fbaface008f9d63c4aae0933298d786ba7825de07e97506b121d314cbc63d204"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jniLibs",
+      "sha256": "573d2e5851a114463b532182cc466df56d8cad72b35564c80670eeabf9832b4e"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/assets/cacert.pem",
+      "sha256": "f66dff1bdf8f96060b8177976f8b7d9254bc89bc4db933d769f7384d28480bc9"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jni/Android.mk",
+      "sha256": "6baf03bfa52ee9ed4542a74f7e51a526009565a220cc767bb03533bc2c473c98"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jni/Application.mk",
+      "sha256": "32f7151a08f806dcf9ef96497ddec824105cd1baa7ef068e9a2899fae8d683de"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jni/event.cpp",
+      "sha256": "b5903f338635e461978ca36671d015c89b7f0a04465824bbb786e1f7c7e2c6bb"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jni/event.h",
+      "sha256": "906952620c7093a37136e3f3ccb06b9eb7f2e49f435bba76e8da8c038cc521f8"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jni/globals.h",
+      "sha256": "feb2005a32a303d41a2fa4ac551a21ef9f2218d59d6d96fc78dbaecab5a87695"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jni/jni_utils.cpp",
+      "sha256": "99dced62480bd0b47d4431bfcb135a0e4346081c9619f771d0f55fe2d5684349"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jni/jni_utils.h",
+      "sha256": "8bb5b9c597ae0e3a0e3480bff12b91c1c32ab6aed1b54e08df8fa027d1944903"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jni/log.cpp",
+      "sha256": "e7822acbca4c320c00a16409deca2ec592ce125d321c3767b12cba8ff5e5f938"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jni/log.h",
+      "sha256": "cc7b805ba9cf45490d9821fa3243422f0077478a604065fae759fc6c38d0e10d"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jni/main.cpp",
+      "sha256": "265d72935e35b0cdfc82d7b80768e0d039531a46d2ab2d434f1ca1a189578f03"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jni/property.cpp",
+      "sha256": "23433a189ac5a03172a22b0d216657b4cd55aa5b2fcfd2ae72d8509ce5f1099e"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jni/render.cpp",
+      "sha256": "0b0e88150e59d0c65c95a9393e875e15ca7c7f08b473a7909985d9265ded3902"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/jni/thumbnail.cpp",
+      "sha256": "c2fa4747b5f6b0dbd46754da8a21e1d816ff1a5952ebd1d5611b88f8bb34064e"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/alpha_darken.xml",
+      "sha256": "ca909198f0d04dddb96aab78bfa7890f22867455efd699b67d539bee81254c8c"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_audiotrack_black_24dp.xml",
+      "sha256": "5e5b1ef0eba64b9bd49dd03094b2a87270390f9b2458a5b7806fe8cedc257dee"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_file_open_48dp.xml",
+      "sha256": "fbfd4bb31cdefc0696324efe49e8b3ee5e736ba45f0c8d674ef000b950f6b92f"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_filter_alt_24dp.xml",
+      "sha256": "069d1ef642a21df0610960d4b9f956bca0e72a32446af7175f9648ff9834bddd"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_folder_white_48dp.xml",
+      "sha256": "088913603136c7bab8c84e4bf167d7add1563664cf76c8fd072019f586af785c"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_link_48dp.xml",
+      "sha256": "165cf509c241e99d1f9fa7cfab907f8dfcd1d55d31c764889aa34eab1f56e094"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_lock_24dp.xml",
+      "sha256": "7a4a2591e92a3df37e948b9128b50fa05b81510d4ff6d05b69d4f5f8fd858925"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_lock_open_24dp.xml",
+      "sha256": "6a80c6b71793574553a52778a94c002fd1d6d31ca0dac71487924c8d6bc6b07a"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_mpv_symbolic.xml",
+      "sha256": "10c6cc949bab37d6414f4f7e076eb43d3d97679ee84ead1d6301c1dcd8fee4a4"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_pause_black_24dp.xml",
+      "sha256": "cc5f4469978119daf771350814ee92ec23682267d46f804bba60b833c454adb7"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_picture_in_picture_24dp.xml",
+      "sha256": "732c8159f9f0de967ec172f4742f1d4ed77596e8d0850ade2fd56ce2eeef2014"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_play_arrow_black_24dp.xml",
+      "sha256": "ac6f3393b70a0d9a9127ace532b7a8cda5893050e45ebcb0c6c03d61603f4d20"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_repeat_24dp.xml",
+      "sha256": "eac48f805324b29b521dacf5d0f2070eed7a72bddea11a65b96917476d90b026"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_repeat_one_24dp.xml",
+      "sha256": "4d8a3d99fcecca524791ab73e27828f1c9b16a70f5f05dc8bc3d71a88e7042ee"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_sd_card_white_24dp.xml",
+      "sha256": "221c432142fd11c67f1207925f6e9e5c0854c735ef5b5c521cd7de6fe4d7f3b0"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_settings_black_24dp.xml",
+      "sha256": "bb7cd6166b76665e0f697642828f734b8bb1f360c1d8b7ecbd796998d89a1a60"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_settings_black_48dp.xml",
+      "sha256": "a5d3ece5180894824bfc6191c9ca9260c2e7204a98ec1ccd3eb08ced832dd1be"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_shuffle_24dp.xml",
+      "sha256": "155da7c146e4667b4de28c863c9bd7f4b145c17fb8deae9511d64e322526ad78"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_skip_next_black_24dp.xml",
+      "sha256": "2c544ae1b618f8d4d21417b152c7f5d365de81d103da9c94919d96bbb6c38d02"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_skip_previous_black_24dp.xml",
+      "sha256": "f4664b6e9a6816990e814f8021b8cc7904f983e201482f191ba91a615909cf7d"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/ic_subtitles_black_24dp.xml",
+      "sha256": "f05275a0626af2b137d4f9d10546a4bd43085547dfc5cddd52d549b15c4e9938"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/mpv_logo.xml",
+      "sha256": "4703e07644fa02c131da0704edd78f725d03ac89b83c2405b41e46f992512166"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/mpv_monochrome.xml",
+      "sha256": "add23cdc254328906f5afca60df4423515d9b18a6eab8c063d9b9c473feb5e70"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/nnf_ic_folder_black_48dp.xml",
+      "sha256": "987d5367a95da31e8bad9510eb139cf7269de9bd2abfae14ab23886e093030af"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/round_code_24.xml",
+      "sha256": "13fab13c40b0b14f916ea94029df549574ea3b7c2ce75de2365145feb2942192"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/round_gesture_24.xml",
+      "sha256": "b23214c4c4761a5bf28aeee55eb438851cbc408eaf902803c21af003bff1d731"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/round_info_24.xml",
+      "sha256": "53718e829a3b6189cde93bfc68709d86615ee14f44c7cf172404407c9885151d"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/round_palette_24.xml",
+      "sha256": "459a8740ca07fbadbd8a4b704f4d26570d55ac045e4dd2eed228cfe83d1a3fd6"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/round_play_arrow_24.xml",
+      "sha256": "580f4aad127dd73ce4801673a2553c744e158b746e35f805d257644bd13ed29f"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/round_settings_24.xml",
+      "sha256": "580cfbd76af58fdb48774957283dee16add23dd54b61eca39d7bc497f171dcb3"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/drawable/round_video_settings_24.xml",
+      "sha256": "354685fe10f15442c6f944963de59be4edf809708ccf3f6a0ce9f58370c1ab2f"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/activity_about.xml",
+      "sha256": "3c74663c7c216848aace5dd6d99f156b00e92d559d46425d054607d96d47a4fe"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/activity_filepicker.xml",
+      "sha256": "386bd30299207608cb59a464825323b97c7bb857c68d76b8b77229420ae8cbf2"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/activity_main.xml",
+      "sha256": "4e31c4be9dc681bce1d3a280d33eaf62d3aa27bbcb39054081c686add0334209"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/conf_editor.xml",
+      "sha256": "080bc4e6adb8bef6d7672d9d3f45f8b05bb4b418f847e3bb2a28a047a3642da9"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/dialog_advanced_menu.xml",
+      "sha256": "4f4134e4c19d6177cdc1b0c671a25201735f1213c1fd85a9b3f6d4822398a0ec"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/dialog_decimal.xml",
+      "sha256": "06e16fadfe797ce294a7cffea05400454dad78506ee43907707060583b50a9f3"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/dialog_playlist.xml",
+      "sha256": "a16e80ed16598441fab1ee87c22e2cbf8f053ba8f37a0d261ae898eff8352cb6"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/dialog_playlist_item.xml",
+      "sha256": "3b5a83b659939bb1e83fae6cd0b85bf75a7dcafc2ed17cc6b5f382979112ad6a"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/dialog_slider.xml",
+      "sha256": "39b940ca39c54cd1c484e2d155701771903d3ed040e4a160f5224e91f34121a3"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/dialog_top_menu.xml",
+      "sha256": "bf9207129bc1b984f6b3bb19cf710006f9a3098739f51b28ed3a7ca4fe309732"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/dialog_track.xml",
+      "sha256": "34e4de3833873793c6237356e413900bfa1b956a83ea7c99b201b0c8204600d8"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/dialog_track_item.xml",
+      "sha256": "20b1da989f5d26ad699b0ea9fb88da6e7daa6c38dd89b5edefcd9ca980a417ba"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/fragment_filepicker_choice.xml",
+      "sha256": "7440a9ee38462a2d79abe5a3e1242ce603c5a464ceab8133e3782cad30d954b5"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/fragment_main_screen.xml",
+      "sha256": "47427404d2f1d74dbe94d2556cf18630432c69475f33678c98dceeec2a620298"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/interpolation_pref.xml",
+      "sha256": "131a9fede9b80c23bc590351599b71365181f63bcadb91d57c71fbad84351c43"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/material_preferences_switch.xml",
+      "sha256": "091cc494ae2ea1a2eae354e4049aba73eeaee54d7fc90ebb6c70744ff42d3be7"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/nnf_filepicker_listitem_checkable.xml",
+      "sha256": "8717f5b3a39d6d4e6abae81c6b88f87eb8286ef1788096ebc83cdd6fe2063ec8"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/nnf_filepicker_listitem_dir.xml",
+      "sha256": "269aa772a84a7f23b30e7779a09660bf3bef98d3102bf4c8b7a479247876c237"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/nnf_fragment_filepicker.xml",
+      "sha256": "e90069b7a87dc684d1a7b8a5a5cc498530731281e5ff62dcf35e64d34c1562a8"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/player.xml",
+      "sha256": "c27ab85d46f209be167821f1ced10a5f99e4f8f9633102c1c98f04cb03dc768d"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/scaler_pref.xml",
+      "sha256": "038bc6e5b6abaf5fe5d67b13fa869c50580764839e2ca247d03c82daca9ac267"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout/version_dialog.xml",
+      "sha256": "dd95093ecbf7d29f4a9213b74361a95f2f3cd3460dcda47b4709f8e297b50636"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/layout-land/activity_about.xml",
+      "sha256": "a84965cd1afd03cb00ca15277ff2ad19c431a39c8ed8b627a83f2377fe8653da"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/menu/menu_filepicker.xml",
+      "sha256": "113730690d3b523aa90d0ce53b0f7e3f160cdfc9c0eb0a24f95ec57917d10857"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/mipmap-anydpi-v26/mpv_launcher_icon.xml",
+      "sha256": "bfd1e3a53a673e4691df355705c004e999b30b1a1175f5891759f8b37f66e78a"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/mipmap-hdpi/mpv_launcher_foreground.png",
+      "sha256": "3cb692f5a2055bf4fe342b5f9b0189c869cd8eda5f57a1af80d3f7fd23ebd823"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/mipmap-hdpi/mpv_launcher_icon.png",
+      "sha256": "5ef9ed3414c0dc7c74875a1b7d808aebe142bb7a80a5982a8a48705a4494334c"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/mipmap-mdpi/mpv_launcher_foreground.png",
+      "sha256": "31e477532edba9834f559996484090439f740ef09d6f01b1f0bfaa6614b8cf8b"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/mipmap-mdpi/mpv_launcher_icon.png",
+      "sha256": "5699f4835cb910988dc3a3f7bb5dd92b3ccf56ae7cb6c52ab62045e2d7176312"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/mipmap-xhdpi/ic_banner.png",
+      "sha256": "f5dafaf64531c424cfc3a056db4429aac29053340eb6c76d6de02e4a59405322"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/mipmap-xhdpi/mpv_launcher_foreground.png",
+      "sha256": "96856fff0f790ad2443309f4b1e14c20ab4527cc08ddae00362669a0c6c682fb"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/mipmap-xhdpi/mpv_launcher_icon.png",
+      "sha256": "a7375f1b36c776dc6bd8f5121834c5f9556a563f42db8259467c204a7318c439"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/mipmap-xxhdpi/mpv_launcher_foreground.png",
+      "sha256": "640870ce267d68f5afb9c466d6ad2b5f505d5112d622f99e0f23e9a171d3c73e"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/mipmap-xxhdpi/mpv_launcher_icon.png",
+      "sha256": "1886dd01ae23b5386f0d6fc371551bf15968f0048677a7867e398b11ae3a4f30"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/mipmap-xxxhdpi/mpv_launcher_foreground.png",
+      "sha256": "9b242b14e89571f09c5811f368b6a0701e2b2415df3d187573e2eed3c6f30fd4"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/mipmap-xxxhdpi/mpv_launcher_icon.png",
+      "sha256": "a14224241576d8262fd1c62dcf4ed1839640e8ae57444286623fffad570c8a2e"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values/arrays.xml",
+      "sha256": "98a9c4e8ddfb4cb9004a6b63128450c7437991f2f3a13bbf6407e9256c3a2171"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values/attrs.xml",
+      "sha256": "f940c2a59abbb8862369b00ccc4d742c485c44362b6606ef9c21aaa308c78553"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values/colors.xml",
+      "sha256": "c811d5032e4ccd01f4955a2417190c1858b073351e8484efe36018a3ff1607b5"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values/mpv_launcher_background.xml",
+      "sha256": "dbb2f1823e017d574964fb0bbee8dfbcb6e891a2e94641c4c6bb12f8aaa98f7e"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values/strings.xml",
+      "sha256": "512f9968febdfcda05865e908d9f1db3f1d834f1e153426aee9f5cc74c944e84"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values/styles.xml",
+      "sha256": "1cb9763ee0d8ee58f6d46b91c007f21e0a3df95e8f296c865441159536202def"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-ca/arrays.xml",
+      "sha256": "4343f3b34bac7cabc42ee8ea9a545c7f132fc5aaa837cf9e3a081f1ca09ceca6"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-ca/strings.xml",
+      "sha256": "e12bfb905d93b4ec420ff0cb3239e1696f0bb02941b18ff5dbfd0bb2b60c8e2d"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-es/arrays.xml",
+      "sha256": "99f9f900b4bf33f23cc895221d619139d6f622fd5720dadee8a812de2d4414ce"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-es/strings.xml",
+      "sha256": "a388c7cc884b11eb9e27a80e294e4af7019b646e0f0ed77657ecb13e59be35df"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-et/arrays.xml",
+      "sha256": "cc3ce7cf9d3aa7ff23fb4339b43c71e6862795ff9e9724c35e538bac54bf6552"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-et/strings.xml",
+      "sha256": "2ea6c3001170d7325d5349cc1dc285ea4723ed37b1e134145639c4b4a503219c"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-fa/arrays.xml",
+      "sha256": "42385b2bc9489fe3734057d4d03c4dde6c5bb41423c43a887355e1f6675e3565"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-fa/strings.xml",
+      "sha256": "097541b79161e99cc2c4764610e2a9e20cab5d19df87504b7350aa4a2d851e95"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-it/arrays.xml",
+      "sha256": "74046e10fcd9a521ad99cd397a452531a32933ac4071836d1ad85a7663298960"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-it/strings.xml",
+      "sha256": "461c86f8b5d293496a08eacc796049fd38e971e71ae7a448f20168616c60c623"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-ja/arrays.xml",
+      "sha256": "20ad12db04a6bfddd3ce3693351b21eab6b7bf7cf74f469931b4d1a4d9c99d4e"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-ja/strings.xml",
+      "sha256": "36fd52bec63c69ffb10602d82ec96d7a48b1509b880c0781e5336788341d97c5"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-nb-rNO/arrays.xml",
+      "sha256": "dfce7cc765d0b50495795bfdc66538fc0d08a321be7f68a074affbaa1409427c"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-nb-rNO/strings.xml",
+      "sha256": "71aaedf75396c5765cf643f15f695dc7fbe3e8d95f8c9fde37eac80325cb31da"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-pl/arrays.xml",
+      "sha256": "a3079d56ed17df8ef9550b17f58d788ccb43748ed9832b3587899780fa3f2ca9"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-pl/strings.xml",
+      "sha256": "caf0de607568c896648389ec35b671057fed809867e8d159f36d7bf336707e3f"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-pt-rBR/arrays.xml",
+      "sha256": "1effae9fdcdd12f929da292c2b38768138566ec8e91da5d1319fe865f8026ec9"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-pt-rBR/strings.xml",
+      "sha256": "3ebd68044dc233971dbe1f7528fc775918d90ce2ad29139358233404d03144d0"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-ru/arrays.xml",
+      "sha256": "8debe37e691fb0731337bbd918407bfefde7827bc1a3c9330e1f3280c80009e2"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-ru/strings.xml",
+      "sha256": "536fb22f69dbc63018c1cf8a658062d8317070e06e07db13c799014c905b1940"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-tr/arrays.xml",
+      "sha256": "de1078a3c75537ba61625bbe38da67ebc30351d2d2a6788c7c49bd2cb1a649c0"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-tr/strings.xml",
+      "sha256": "894499074df34a0a94b1be9ae8f939daacb4f2811be8a9bb601ffbe836b67487"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-uk/arrays.xml",
+      "sha256": "05bb23e20cfdcf42f6fc866dca9aa5fa1d5898eb7c7bc244a1716b7bd1e7f57c"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-uk/strings.xml",
+      "sha256": "c7a50c1b6477fe8a1f28aef8f23b0d325dcaf9bfb1de4ab74b04f88440348c97"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-zh-rCN/arrays.xml",
+      "sha256": "84fa53509b4595140846205537c8fd42a1807aa10f3fd3b57a984134d660280a"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/values-zh-rCN/strings.xml",
+      "sha256": "7310e24b41a43da1102bb5fa5b8c92170f8e6703a808f91beb66641dc8f35d0a"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/xml/locales_config.xml",
+      "sha256": "863155ee6909d0a37754fa377b716617c5b1f86cbfa538d1454dbec15b7d0202"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/xml/preferences_root.xml",
+      "sha256": "bbc1137668e14461f5ef15f7423cffd076291c7d85eb748a843a73c1beda77ff"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/xml/pref_advanced.xml",
+      "sha256": "ff373ea1f203c3d2819629a2aa12f6f6650a5a797a8a5a1b67d9083bb8dbd108"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/xml/pref_developer.xml",
+      "sha256": "58822dfedd60bd09329f8fe2c76a5925750a6b02c5894595760af8cd521b7819"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/xml/pref_general.xml",
+      "sha256": "5d815ba6966b27beef0a5fdffe7259c80040d156f3d95904ea37f2374bc61e97"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/xml/pref_gestures.xml",
+      "sha256": "456024156a5897cb9d0ed44fbb72e1775d7db0d409b1dfd0a09fcc17564be1b0"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/xml/pref_ui.xml",
+      "sha256": "e0e39907e9623e043458f6c48fa0394bf09a067ef8b92cdea9ace3bd0378d080"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/res/xml/pref_video.xml",
+      "sha256": "bf600479436b0029b0fd5ecb4a6c9b96e937cf55996eb1c1000d7d80152bb913"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/filepicker/AbstractFilePickerFragment.java",
+      "sha256": "4da7a8b9edb386ba8434e2bc7b12a797ce9074f9fee75b44ed82a35690648e8d"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/filepicker/DividerItemDecoration.java",
+      "sha256": "8375b34858e7d484b9cce515817dcefc41d9aa64cce1d21dd51acca758edbc3e"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/filepicker/DocumentPickerFragment.java",
+      "sha256": "b0e6a1f67cc36324dfea477fd9a6e03fbb26e72ec25a61c263c9f7be9037bb6e"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/filepicker/FileItemAdapter.java",
+      "sha256": "3858ccc19aad4c82f78835d0367ca14e256186913e44a0470cdc927e12d933fa"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/filepicker/FilePickerFragment.java",
+      "sha256": "051a72a34d570e3c378d9c712afee78b8401c63256a1a0fb9b65f8b6ed5aecff"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/filepicker/LogicHandler.java",
+      "sha256": "5bfb361a9ed57bc67497375462081cad51dcf4faf7014714511c35412165b8df"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/BackgroundPlaybackService.kt",
+      "sha256": "4ff9c4d19b769d76497d163e9f9c2035ca6b86dceb8276f1305fd428665f2773"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/BaseMPVView.kt",
+      "sha256": "5b46f03db4aeb81406492808197b30e3ddf0fd00fef3edecf52a86a44b39558a"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/DecimalPickerDialog.kt",
+      "sha256": "d5a2a73d1efe0ae82f24714590ca26076ae2bcb54438d25a2740fbd77190090c"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/FilePickerActivity.kt",
+      "sha256": "08c47737d5e6b3ce8e6a892ae17f45387c672374881540f940ef149e9b89b1d6"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/KeyMapping.kt",
+      "sha256": "c143919f14d27c9f5dbedd630a20f4915cb1af61965ea2e3e3faf1b2d0624024"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/MainActivity.kt",
+      "sha256": "702e1d6365bbf3418e2f7c775771710a7497d1f4b3664697a88a75531caf9b4d"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/MainScreenFragment.kt",
+      "sha256": "aa53f395cbae5054191ac5b9d49aa491f6b1487a1d289b3d1e2d416f702b69f5"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/MPVActivity.kt",
+      "sha256": "22651710797376e2557ffb1117caa8a95a8c21d13a835cb9ed227f2e0e84ef1a"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/MPVDocumentPickerFragment.java",
+      "sha256": "dfea9bddac89c05d1911ee0d3feede82e8bfdb2713b70f7397b4ad54945ac534"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/MPVFilePickerFragment.java",
+      "sha256": "fa12f6d6d59dbd9982b1492be48bbd6f377d2b10108c9a59e2a0c00b04146905"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/MPVLib.kt",
+      "sha256": "bcc2e35e50e15597e0106b4851357907328e3bf331b41c1fd58bb75906bfaa97"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/MPVView.kt",
+      "sha256": "1a6c166408697bd877e29b50473c05c70d6d07e96fbc092d87ca07b36c94739e"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/NotificationButtonReceiver.kt",
+      "sha256": "80ccd01063e5cde41554da3664839f2855cb5494567bf79429e1f8a10214e431"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/PickerDialog.kt",
+      "sha256": "11389eb5bdfa6e09e8b0cd365190f1e7fe70525d07fc10ec1262c49e1c655877"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/PlaylistDialog.kt",
+      "sha256": "81636daeedb034318811b77d09e36c62fd0b85ea26149f5517d6043207a73c03"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/SliderPickerDialog.kt",
+      "sha256": "6dee87d20a45af2a5d0097248e4233613313ed46838abb92cd0f6605100d3144"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/SpeedPickerDialog.kt",
+      "sha256": "513588995b604334968b6422e344786e68f8a874bd7c16cced29952a76ca57ec"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/SubDelayDialog.kt",
+      "sha256": "c455e2d814b848ddb9c38bb3af44545efb8dddf346cdc36ff9014d1cdec9a730"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/SubTrackDialog.kt",
+      "sha256": "10be2a73ecdc2967521b177ab20691db5af52d9cef02177bbcaec9043c3026e6"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/TouchGestures.kt",
+      "sha256": "40b4a6984c8c8f73254f358e7796be56a049c6b70f575d9c3ca8a374c76dc989"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/Utils.kt",
+      "sha256": "4a639d5e5a990e0cbf07da97c8bc96cfca37cb78abdff646b25cd300bef5e8e9"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/preferences/AboutActivity.kt",
+      "sha256": "a3b8d5147ed5693165317b428f92b2630e0590006c397593bbcdb6cc3d7bba52"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/preferences/ConfigEditDialogPreference.kt",
+      "sha256": "8ca0513fb2f52aa52a539978ce8b5d32c5085b258ba8dc2574d6f5dd09601eba"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/preferences/InterpolationDialogPreference.kt",
+      "sha256": "d2ec4057d8803f2ae16141a25527e78a09d8d87de50dad61fc2754ebae6f7584"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/preferences/PreferenceActivity.kt",
+      "sha256": "987529b2d5bac2552a27c14899cd46f738016879bb21ae18b360877919c93943"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/main/java/is/xyz/mpv/preferences/ScalerDialogPreference.kt",
+      "sha256": "68841fbcaf3cc6496fc401624e5a6f89eb95bfbe830401faa599a7613d68948f"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/debug/res/layout/activity_codec_info.xml",
+      "sha256": "e9402e5d38d9bfc7add3e28399118a05f671736ead14559b0626b5d16e9643a4"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/debug/res/layout/activity_intent_test.xml",
+      "sha256": "b3edbe1eaaa4a4ff199e5ad975b9fd4518c7b5e42068d5cce7ca647ef62c262e"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/debug/res/values/strings.xml",
+      "sha256": "d41463512ee2872f7c3b8bdc6bc5337da5035d62370f79aa51d5df701854cd39"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/debug/java/is/xyz/mpv/CodecInfoActivity.kt",
+      "sha256": "c0161ec2c5ad23a6827065e22aa927720b79b99c9b5554922c311c63a88cc4ca"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/app/src/debug/java/is/xyz/mpv/IntentTestActivity.kt",
+      "sha256": "93ff0d157c5ac417d2d3eff9b6bdebd0fbd0a1ded66e15119e0580a0c088492d"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/.github/ISSUE_TEMPLATE/1_bug_report.md",
+      "sha256": "eeabff81f61d36755940d0a259eb334c9c733536b0037304ca33798c4c8da60a"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/.github/ISSUE_TEMPLATE/2_feature_request.md",
+      "sha256": "2a4b669df32e2860b3fa61a6550fe86a9c13877c28690ce654de6065a484f079"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/.github/ISSUE_TEMPLATE/3_question.md",
+      "sha256": "96fa093c994d9b46fb70573dc91045ef75701c39fb39b43ec78502e4a04528dd"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/.github/ISSUE_TEMPLATE/config.yml",
+      "sha256": "1f103c6a9dd07cd13a9a6f17ace6b813f47747eb9cb7e00488cb2073caaf91bb"
+    },
+    {
+      "path": "vendor/upstream/mpv-android-2026-09-17/.github/workflows/build.yml",
+      "sha256": "f6d5e783f7209024b0919e540363c8681bcf93fbe0d3fb0d574c8131b8c7e9ee"
+    },
+    {
+      "path": "reference-api/jacred/jackett.mdx",
+      "sha256": "0c3e968b70648cfd9ec71e45cc261325e73cdfbd22ae6a93425af9b81e13bc4c"
+    },
+    {
+      "path": "reference-api/jacred/JackettController.cs",
+      "sha256": "273a9aacc89f625dc89a5cf8a93d2152c536c55971b1374f6b428135f14cab99"
+    },
+    {
+      "path": "reference-api/jacred/native.mdx",
+      "sha256": "111b4942658489fe3c3607daeb71c6a85570ea1be66322c0507dfec1b0817464"
+    },
+    {
+      "path": "reference-api/jacred/overview.mdx",
+      "sha256": "6b7dbd7a9991475805062c51e63d8969594f9bac60368a569790d1872b8fbc70"
+    },
+    {
+      "path": "reference-api/jacred/TorrentsController.cs",
+      "sha256": "800e5fb07d0dc0167dbd8c9109383b250f929adff84c9d95aed463af9bafd69f"
+    },
+    {
+      "path": "licenses/lucide/LICENSE",
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    {
+      "path": "licenses/pc-components/Anime4K.txt",
+      "sha256": "5bad448b737378e3d0c977ad0d0521fa37ad279a7e76ea9a31d9257eeb6953f5"
+    },
+    {
+      "path": "licenses/pc-components/Deno.txt",
+      "sha256": "f62497fffecc0852960c8d3e6934b9db86d16396e9b604072e923892cae3a588"
+    },
+    {
+      "path": "licenses/pc-components/FSRCNN-training-MIT.txt",
+      "sha256": "a3877cc78b2f5819135bc419775a4afa98ce0c70d72360ed78fe3895fa1df2b5"
+    },
+    {
+      "path": "licenses/pc-components/memo.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "licenses/pc-components/mpv-GPL.txt",
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    {
+      "path": "licenses/pc-components/openls-reference.txt",
+      "sha256": "9f7c45595488db2cae2543d6107e3a3bbca2277b9b52e6c3f3982dc9c6986352"
+    },
+    {
+      "path": "licenses/pc-components/prescalers.txt",
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    {
+      "path": "licenses/pc-components/quality-menu.txt",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "path": "licenses/pc-components/shaders-LGPL3.txt",
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    {
+      "path": "licenses/pc-components/sponsorblock.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "licenses/pc-components/sub-select.txt",
+      "sha256": "3e91171207f5f70b6a97264b6fbf4519fc3be3d44932ca4d62a962b4f4336582"
+    },
+    {
+      "path": "licenses/pc-components/thumbfast.txt",
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+    },
+    {
+      "path": "licenses/pc-components/TorrServer-GPL-3.0.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "licenses/pc-components/uosc-LGPL.txt",
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+    },
+    {
+      "path": "licenses/pc-components/yt-dlp.txt",
+      "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "d7010368a34c1c06df2bae1a85d8b24c39b2499c74ac892fc7e66d005dbd7b8a"
+    },
+    {
+      "path": "docs/design/menu-A-Deck-v1.png",
+      "sha256": "a7f6a29d3f89f205cee8f40e96d70050b6dd0134b1f7bb31efc9659e6192fce2"
+    },
+    {
+      "path": "docs/design/menu-B-Glass-v1.png",
+      "sha256": "c11e5b9d44c81d99a793f4c9f9f921b444e13ad9d11a5fdf5833425481424745"
+    },
+    {
+      "path": "docs/design/MENU-PROMPTS.md",
+      "sha256": "123ddb8e8b9bc0cc1417fbb158550da199e22778c8acdb8bfe5575faa28ea93b"
+    },
+    {
+      "path": "docs/previews/alpha7-both.png",
+      "sha256": "656e45bc5de69d3ca5cf1d69e87391e297f72431056719084f8b381c32c12512"
+    },
+    {
+      "path": "docs/previews/alpha7-flex.png",
+      "sha256": "047ce84c6215dc4a4440ec20e5a7118026795dc2ba3e57c9191fb526e38522d3"
+    },
+    {
+      "path": "docs/previews/alpha7-left.png",
+      "sha256": "5180143d60a803888909e08f8d67f49d0eba0ad3b534ebfc0e8ce9d80a1766a7"
+    },
+    {
+      "path": "docs/previews/alpha7-right.png",
+      "sha256": "626f4400861bc483be31a9b0f722162ccced29ed90ce134758c97f68b4c2ca25"
+    },
+    {
+      "path": "docs/previews/ambient-off.png",
+      "sha256": "ac6f604ddcae2db6954d193acb40eb0890f69884b5dc3bc8812263c530ee8ea2"
+    },
+    {
+      "path": "docs/previews/ambient-on.png",
+      "sha256": "8fa5edc615e85112a7ace28b58824915b932b35bbdfc0df61c81873257a71037"
+    },
+    {
+      "path": "docs/previews/deck-folders.png",
+      "sha256": "dd44c42edcef773bcf570a6888b133cc7813c698dbd333aaddda958e673ba318"
+    },
+    {
+      "path": "docs/previews/deck-home.png",
+      "sha256": "cf4dfa9570215c6d3063ce090a55f0e646973a29f33d27be65694a273b0d1db0"
+    },
+    {
+      "path": "docs/previews/deck-search.png",
+      "sha256": "f8198387bb2a8a9aba33cafdc8bee267bdb1750260cd667233f62d1a63ab09c2"
+    },
+    {
+      "path": "docs/previews/layout-both.png",
+      "sha256": "c74f798e93606120018f211db242c2b241dc81850854e40a2b682b8c41736cfe"
+    },
+    {
+      "path": "docs/previews/layout-right.png",
+      "sha256": "21089cae160c3098baf8e2e12bb5b18e5f373b96fa2ef57e9bdf8481fa7cc52b"
+    },
+    {
+      "path": "docs/previews/portrait-top.png",
+      "sha256": "636e06110e5f84e26b26cbf9dd478b070a2477d70f42998a1bca126eb5f1fb42"
+    },
+    {
+      "path": "docs/previews/qa-files-timeout.png",
+      "sha256": "076472bc0a353d410e8b05d62973879dde294bf1669bbb3dcbcfa24dc432aed7"
+    },
+    {
+      "path": "docs/previews/settings-deck.png",
+      "sha256": "cf4dfa9570215c6d3063ce090a55f0e646973a29f33d27be65694a273b0d1db0"
+    },
+    {
+      "path": "docs/design/control-icons/list-video.svg",
+      "sha256": "f6d062a395d0e39d7639a76815f4f1a92017774c55c76b88e4d0dbd933ef47a3"
+    },
+    {
+      "path": "docs/design/control-icons/lock-keyhole.svg",
+      "sha256": "fc0b8b7590d1d9e9bb0112c5c2e15a78ade0bfeca6d6f8c79fbbe149236d74be"
+    },
+    {
+      "path": "docs/design/control-icons/rotate-cw.svg",
+      "sha256": "ddcfe6d87240475946935e77411cd4d15a06f3d28a9b921bafed224ebe953668"
+    },
+    {
+      "path": "docs/design/control-icons/scan.svg",
+      "sha256": "c77f0e634b2451a14a262a59b61d75bbcea3994b16eeba1f5753e86b33282a4d"
+    },
+    {
+      "path": "docs/design/control-icons/settings-2.svg",
+      "sha256": "06d06c191bd7eb28afaf9d40acb5c49ef69448fdeda91801d9823d7c440a4e10"
+    },
+    {
+      "path": "docs/design/control-icons/settings.svg",
+      "sha256": "0ae27fd0f81999229e3127ac96c5b32edfea448e291d509e76212b917551d66b"
+    },
+    {
+      "path": "docs/design/control-icons/sliders-vertical.svg",
+      "sha256": "18b998ba7147e7b92288a599ce204efd1e829b2d0b4abeb74218d62d98051940"
+    },
+    {
+      "path": "docs/design/control-icons/sun.svg",
+      "sha256": "a3955c8b0425fcc5c9ba12d2bdd77fe53b2cd5dd05e7742a56f342e996fb2ef8"
+    },
+    {
+      "path": "docs/design/control-icons/volume-2.svg",
+      "sha256": "fb404f9c128a0579de67b399177631e5edb3502fdc247ceb30e8b15754b46071"
+    },
+    {
+      "path": "docs/design/icons-v1/01-neon-outline.png",
+      "sha256": "997200d6e3d379108d15157a27e37468fe56e53ee2600700d09da5b44f317d69"
+    },
+    {
+      "path": "docs/design/icons-v1/02-crystal-glass.png",
+      "sha256": "6dc2d7f41c21c90c70a391f44f96c35c98e52e156c6774eee7d36215bed64d99"
+    },
+    {
+      "path": "docs/design/icons-v1/03-flat-gold.png",
+      "sha256": "de4e5f405d9debbf3cf2d40af553080aa44c30f4b8b0fffd2f013c61c858b79a"
+    },
+    {
+      "path": "docs/design/icons-v1/04-soft-clay.png",
+      "sha256": "3bf678fe146538d698a7d8b68b9682559d5e702dfd6e367661745b0ef559ff9d"
+    },
+    {
+      "path": "docs/design/icons-v1/05-pixel-retro.png",
+      "sha256": "e636df13603ee74d7d5aa8a4bb096346b83b95b075636e510acba99aabcc3061"
+    },
+    {
+      "path": "docs/design/icons-v1/manifest.json",
+      "sha256": "7cde6e58579ad895716cabd5f107169b5bd5e5a0612f43728ac3eb5e6dca6dad"
+    },
+    {
+      "path": "docs/design/icons-v1/README.md",
+      "sha256": "a56e169c1a852c79f6e42e4f268affc78f60c238a182661fe429934aa0632b62"
+    },
+    {
+      "path": "docs/design/launcher-icons-20261125/A-Play-Duck.png",
+      "sha256": "cdb1caeea587550d78c5126588dcee5852ed61600e76b942c10cd56a38d2fb98"
+    },
+    {
+      "path": "docs/design/launcher-icons-20261125/alpha9-icons.png",
+      "sha256": "26c988a9b6ab3e97dafe1a11273fd3c37ef1940e3781f5576f982b4557139d98"
+    },
+    {
+      "path": "docs/design/launcher-icons-20261125/alpha9-native-specimen.png",
+      "sha256": "0701c1e2b36d5a789c336d234045fe0dabd1cfff4c2a61627cfc55169f5e9a23"
+    },
+    {
+      "path": "docs/design/launcher-icons-20261125/alpha9-orange-home.png",
+      "sha256": "c078f6a9a5fadbd31144dcaa0f2107281fa8f0bfdc0be84076b8119306ad96a1"
+    },
+    {
+      "path": "docs/design/launcher-icons-20261125/asset-sources.json",
+      "sha256": "183a4ceee062853bba2c26de4b2868c01178eafd0706e4a1e3109e9673e7e385"
+    },
+    {
+      "path": "docs/design/launcher-icons-20261125/B-Black-Orange.png",
+      "sha256": "946d5d91d6d7eead1b420fca0f83bbb0c9ce7d66fdc7cb90ed5e97aaae93e382"
+    },
+    {
+      "path": "docs/design/launcher-icons-20261125/CONTROL-PROMPT.md",
+      "sha256": "c01601bcb76a5d47c297265cd3f6bc088fe0eb8372d8f3825623919c885926bd"
+    },
+    {
+      "path": "docs/design/launcher-icons-20261125/Orange-Controls.png",
+      "sha256": "076cc304c67a5919a3ed4d23b06e01453bd115ec299eee9eba2dd5af38fa4dc2"
+    },
+    {
+      "path": "docs/design/launcher-icons-20261125/PROMPTS.md",
+      "sha256": "5c1d08068a962729f3c8b1f476abc16cdc84dbc158581f00d62e8801a00b7c86"
+    },
+    {
+      "path": "docs/design/playback-icons-20261124/A-Line-v1.png",
+      "sha256": "11d97787fca3509e725b06893f081e785cbf363485731f785caa500f737305f9"
+    },
+    {
+      "path": "docs/design/playback-icons-20261124/B-Soft-v1.png",
+      "sha256": "cab742727f3db18660383577e45ce0fd9613bf7f17dc2cf4b371ee9a1aacb134"
+    },
+    {
+      "path": "docs/design/playback-icons-20261124/PROMPTS.md",
+      "sha256": "165ba63f0f1e7f84582bba269d632ec2654c9d067a1b0f15f0c8cce96ec1db52"
+    },
+    {
+      "path": "docs/design/playback-icons-only-20261124/01-Line.png",
+      "sha256": "5ab47128f9984176bcc4a0c2fb4a84983a964b6a7d9d335d898dd2f87bc0fe80"
+    },
+    {
+      "path": "docs/design/playback-icons-only-20261124/02-Soft.png",
+      "sha256": "fcd73fb1eeb02c000b4f739b74b4b32097d56eceac3e8b4d2e6ea2331802434d"
+    },
+    {
+      "path": "docs/design/playback-icons-only-20261124/03-Cut.png",
+      "sha256": "9d5cabdfe193f8fcc303bc8fb0123a5eb01f376290c73e9e68e24517a65ba650"
+    },
+    {
+      "path": "docs/design/playback-icons-only-20261124/04-Duo.png",
+      "sha256": "d88b784f4982f517be5a69a8417bcb4d78ea209bd9bf960d4ce8b3fae0e00944"
+    },
+    {
+      "path": "docs/design/playback-icons-only-20261124/PROMPTS.md",
+      "sha256": "b12834a73dd4975e6d28999ab50ff2b55133a44aa7b457460ca52fc3a761c1c8"
+    },
+    {
+      "path": "docs/design/release-0.3.6/release036-files.png",
+      "sha256": "58d6836f431268aa69c780ad20a8bb95883806dfdc7287687e9a1c2e8c2e32f1"
+    },
+    {
+      "path": "docs/design/release-0.3.6/release036-home.png",
+      "sha256": "27a8388de46683d6ac3da25172938dc4fe64eaa2edc06bd28a50163f3dbe2d4d"
+    },
+    {
+      "path": "docs/design/release-0.3.6/release036-speed.png",
+      "sha256": "ae1215d87b83826c8dea63a393145d816ba378e3c733ae04eeab80924f5a68af"
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "sha256": "a32ce40eeae302ad20818e6ea5e43a647bcbadb3eed703e0b1229af766e6fe5f"
+    },
+    {
+      "path": "app/src/test/java/neon/androidplayer/FolderScannerTest.kt",
+      "sha256": "631f821883b633b8c57371dac441dc0e93467bb2b350608d858f6661687e41b4"
+    },
+    {
+      "path": "app/src/test/java/neon/androidplayer/PlaybackControlsTest.kt",
+      "sha256": "e2c44d6992c5e879991bd2b1fb9216e23735434bc4d5f8c3d79b23fd4fc3fe43"
+    },
+    {
+      "path": "app/src/test/java/neon/androidplayer/PlayerModelTest.kt",
+      "sha256": "0f5e922e19b0099be6943ee14d4cc26bb43bcf7471a41c1bf17faa0deeb8ba29"
+    },
+    {
+      "path": "app/src/test/java/neon/androidplayer/RangeTest.kt",
+      "sha256": "db309c67f90d468b07b2978cc43f5b16c2da1e033dcf5f5a8ba0c1d292998fe2"
+    },
+    {
+      "path": "app/src/test/java/neon/androidplayer/YoutubeAddressTest.kt",
+      "sha256": "04e52212853569728913fd9b3c4ade3320762301a870e926da8639e2b42e9d3e"
+    },
+    {
+      "path": "app/src/main/assets/cacert.pem",
+      "sha256": "796f1389bfea13c0ed78f663b765baaff54a508e5483786bd6ece73c5e3e3cbe"
+    },
+    {
+      "path": "app/src/main/res/drawable/amber_play_duck.xml",
+      "sha256": "b38514eea923982f6371637a2dbc492d3727fdd002ac444780aa6ce67a618416"
+    },
+    {
+      "path": "app/src/main/res/drawable/neon_banner.xml",
+      "sha256": "d5dca4e6caf34106edb274205515af7c655a152a6566e537289370bfdc9ce059"
+    },
+    {
+      "path": "app/src/main/res/drawable/neon_foreground.xml",
+      "sha256": "2b6ebfbccc469072cc435a524ae0bd916a211eafc4b07b4c4d1183277ec15373"
+    },
+    {
+      "path": "app/src/main/res/drawable/neon_icon.xml",
+      "sha256": "0fdbeb04c083e2a02ccecb06a8369a2487af4faae9b05e5fe0b8c551dbae5ef3"
+    },
+    {
+      "path": "app/src/main/res/drawable/play_duck.xml",
+      "sha256": "c18579e04b233fba5a69547caf5fb2b6271ecc20a804cd74f3c7631e7c767e3a"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/launcher_a1.png",
+      "sha256": "cf30ead9b7e0433d1b16e3b06345b772c95c43dc5d9f907d17364529ba9f303e"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/launcher_a2.png",
+      "sha256": "8638eef850d2bbd2c5305e2849d76e5d2d888c615a2dba154a96628556d515b7"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/launcher_a3.png",
+      "sha256": "d2a401d6981179b7ab40eea1ff9bfd07a0a8ea030ae50403c67fadea4edaad7e"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/launcher_a4.png",
+      "sha256": "9914663bc39aa1352364f378c418dee1c4835eb00dae7c3e29e6b88c3b058b83"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/launcher_a5.png",
+      "sha256": "70d3377dae37cd38be8a52ab23fa053e25607a9abdf67423218235674e7bea69"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/launcher_b1.png",
+      "sha256": "f0df8dbbe8e9a5db891da1e6d02991e8879f7264337781e0cc7a70b6fab6b025"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/launcher_b2.png",
+      "sha256": "1ab919fce2383bfa7fdab985c2d5fb59789703c1fdfbf3664c5d8b28535f89c2"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/launcher_b3.png",
+      "sha256": "740031fecf3fb8443e0b94de2cf5e88980a0412e57734a50eaa585c81ca2543d"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/launcher_b4.png",
+      "sha256": "cefb08dfb8f148a7f8eefc00c9d59a2cae74edaa743e90716329202ff7651761"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/launcher_b5.png",
+      "sha256": "f7db5ced24e97d82868943f9d06982709930030f9cbb46a40e8ab69fa2a6bcba"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/neon_duck.png",
+      "sha256": "8adcd2dea57f4ceb472fd50ce3142bfaa5c3f7cdb47c8640e98e6f7e90b43803"
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/neon_tv_banner.png",
+      "sha256": "8890be8e09d16176d5b2a6352a507ff45aa545bd92e23d2bb2131bcf72e368f2"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_a1.xml",
+      "sha256": "ac3b9fe233090c4e466593fb75286c60a867b912d0ec5f0f6ae0393254b17f99"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_a2.xml",
+      "sha256": "7c95d8fc983574147862f6f9f6f305454911d44ee6d448eb68a015418410e311"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_a3.xml",
+      "sha256": "36da03d5a11c38319fad82eae4b517d1911de02830e172687151a5cb3957d6f0"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_a4.xml",
+      "sha256": "17c29858cefa922aedf3f3723a333bcf5ff1b218fdfc597fc445374fb4496eb7"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_a5.xml",
+      "sha256": "1f675a977a91125ed17706c8e97d35d172dfca24c3e465353dd64d82c7387bf0"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_amber_duck.xml",
+      "sha256": "1bb535dd246482288826ba55d76ebe8be078fa3fa52d250f91a727921cf5ef6d"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_b1.xml",
+      "sha256": "0d956275868df5ae2ea4ad43377f222617fc6198b48a95eab91a1e5a0c619a96"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_b2.xml",
+      "sha256": "2d55377808e48c560907e542d80bb723d7f75fcfc8d8c903419a8d13fcf59efb"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_b3.xml",
+      "sha256": "63e51dee0b78320378eaf3729dfd098fdb9c1fdb733af06c611f294a34a44553"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_b4.xml",
+      "sha256": "a8e81173f42f2bf8987c670de9bedf26a4b259f90269b6556c036a2e6d841fa0"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_b5.xml",
+      "sha256": "58f139346bb4de48c87560dc4c154592a1edee639ec2ff0308da0d5ca0f2a1c3"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "sha256": "3e7b5da34117ef9bd32cd55434889b1a2b2b7adf96dd40e5b5257ab21bd1097a"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_play_duck.xml",
+      "sha256": "768fccad6f720be10151f8a3882198151cdb24b30c6751fcac0ca08bb8a2864d"
+    },
+    {
+      "path": "app/src/main/res/raw/neon_ytdlp",
+      "sha256": "e8665ed64d6b9172773e812f891fb707a0cb1ee8d9ef4fc1acb00cabee4c5256"
+    },
+    {
+      "path": "app/src/main/res/values/amber_duck.xml",
+      "sha256": "ec302f3b1b47d52cb5b879e12fb20f6e1b11906c6ad750ab61200e6a2c39a43a"
+    },
+    {
+      "path": "app/src/main/res/values/colors.xml",
+      "sha256": "114df5dde56a8c89f0cde3c7ec9779812f422932d5734ce145c58db3c59d8186"
+    },
+    {
+      "path": "app/src/main/res/values/play_duck.xml",
+      "sha256": "757d0365f24fb1998fcef84b0ce147c80e06857b01d3bdfd930449939e544b85"
+    },
+    {
+      "path": "app/src/main/res/values/styles.xml",
+      "sha256": "3247c729765d2c1b8cd8ca2c2aa3f1289595d39d8d848e4520519c12115d1016"
+    },
+    {
+      "path": "app/src/main/jniLibs/arm64-v8a/libavcodec.so",
+      "sha256": "403df40505a0d43ec6fb160e08ec21785f0da3ce5bb802b536ce790038598a57"
+    },
+    {
+      "path": "app/src/main/jniLibs/arm64-v8a/libavdevice.so",
+      "sha256": "4f4593ea81ae39ee71d71ed08d1e76c8c5961eb93f05fa21f7c625116da6b68b"
+    },
+    {
+      "path": "app/src/main/jniLibs/arm64-v8a/libavfilter.so",
+      "sha256": "38aa94839ed4183b24165174d1de4ee2cda607973e25466e923170395b35b9b8"
+    },
+    {
+      "path": "app/src/main/jniLibs/arm64-v8a/libavformat.so",
+      "sha256": "28812d328fcf7d1833c4df18bd46a67517ccb74d0dd8369f45d4b2aab2959d88"
+    },
+    {
+      "path": "app/src/main/jniLibs/arm64-v8a/libavutil.so",
+      "sha256": "7089c47b942828b58d76ed88366eef87a8a4b0956821e4a4d6eb176198921771"
+    },
+    {
+      "path": "app/src/main/jniLibs/arm64-v8a/libc++_shared.so",
+      "sha256": "b5d97c38a728afe28d341cda3369f512d35eaf9c680c1b0563cd6a63e395230f"
+    },
+    {
+      "path": "app/src/main/jniLibs/arm64-v8a/libmpv.so",
+      "sha256": "03d2d02db0451cebf4da2648188df7b2502005c6409fad1841b1d2b91ca8a814"
+    },
+    {
+      "path": "app/src/main/jniLibs/arm64-v8a/libplayer.so",
+      "sha256": "5557256657de1ccfa3bea365dbe7f81b5c1026a8d54b8346807fdda5c170643d"
+    },
+    {
+      "path": "app/src/main/jniLibs/arm64-v8a/libswresample.so",
+      "sha256": "31c8d864c63d8f50632b654bffe8cb570100bfb98b2af6d0012faab2a1914759"
+    },
+    {
+      "path": "app/src/main/jniLibs/arm64-v8a/libswscale.so",
+      "sha256": "702b612f848bbc58a7f60071778e6a2ca32b73e5d51b4c7885529e9ca7f3704d"
+    },
+    {
+      "path": "app/src/main/jniLibs/armeabi-v7a/libavcodec.so",
+      "sha256": "018eb15aa54b13f2ec01ade5771ceb3a2634abeb1416ea3a25a700fe3b95156f"
+    },
+    {
+      "path": "app/src/main/jniLibs/armeabi-v7a/libavdevice.so",
+      "sha256": "0be89605120c354842aecdc056ca2e944d53fdcc831a1771a4e35ad58d81efce"
+    },
+    {
+      "path": "app/src/main/jniLibs/armeabi-v7a/libavfilter.so",
+      "sha256": "54be4201a98d2f0ce6546db66c4028e3ed13e135f9f9b30e29f3714627ccf9b3"
+    },
+    {
+      "path": "app/src/main/jniLibs/armeabi-v7a/libavformat.so",
+      "sha256": "8e3c6da7dbbe00bcc8702d9fda948d4fe508a31ee8066cbe0bff9c798b68f993"
+    },
+    {
+      "path": "app/src/main/jniLibs/armeabi-v7a/libavutil.so",
+      "sha256": "eec03260515de0d2afd8861027ee7b0052ef8280b4fd072a3cc6f1429c0b6f4b"
+    },
+    {
+      "path": "app/src/main/jniLibs/armeabi-v7a/libc++_shared.so",
+      "sha256": "38331a1efcb446eb1a0db440a8db8f41fa4fb698d15c061ab8c491426531c2c0"
+    },
+    {
+      "path": "app/src/main/jniLibs/armeabi-v7a/libmpv.so",
+      "sha256": "433381171115bce0d02b53b1402943815678a852fa5eee9a6c38873b25bf5c26"
+    },
+    {
+      "path": "app/src/main/jniLibs/armeabi-v7a/libplayer.so",
+      "sha256": "3a4893363117f3726654dd7b6694d036cf410e46241c59c902a4aaee9110652e"
+    },
+    {
+      "path": "app/src/main/jniLibs/armeabi-v7a/libswresample.so",
+      "sha256": "2e78cdcfc623ad8d18cb6b710c295933bf32aca286f11ca6ddd11258fd195ab8"
+    },
+    {
+      "path": "app/src/main/jniLibs/armeabi-v7a/libswscale.so",
+      "sha256": "0b432f812b83e24691b0e99b471e5a68d395bffbf1017371d0f6745c6d6c44d7"
+    },
+    {
+      "path": "app/src/main/jniLibs/x86_64/libavcodec.so",
+      "sha256": "79b444748d22ecf0541e3867a8e06888ba0f3d4684b2b5b069bdc79b282cc6b6"
+    },
+    {
+      "path": "app/src/main/jniLibs/x86_64/libavdevice.so",
+      "sha256": "eef390360374e2941a44a8e00d1f64f710c80faa3e58ed8f60884bf476eb73e8"
+    },
+    {
+      "path": "app/src/main/jniLibs/x86_64/libavfilter.so",
+      "sha256": "c566b75ef9f4af1268ce75ecf1da530bea890f742f9c17252d58485946962572"
+    },
+    {
+      "path": "app/src/main/jniLibs/x86_64/libavformat.so",
+      "sha256": "b3833dd4986c8b094cd2944bb172c5239af56dcf310aebf58db4d749de660e93"
+    },
+    {
+      "path": "app/src/main/jniLibs/x86_64/libavutil.so",
+      "sha256": "6bf80ed2d0faa682703818a3aa2bed98f09eb5b0c1b9cfd8ea7ee84f81f59684"
+    },
+    {
+      "path": "app/src/main/jniLibs/x86_64/libc++_shared.so",
+      "sha256": "39faf2d59346e65a18980f207794fab2f1faff8a8de3f087b8319a181fa16fbd"
+    },
+    {
+      "path": "app/src/main/jniLibs/x86_64/libmpv.so",
+      "sha256": "97f0621d8f6e236ed5491a89565c2ed526f5450074ec58df560ada5f5f1bc5f8"
+    },
+    {
+      "path": "app/src/main/jniLibs/x86_64/libplayer.so",
+      "sha256": "7b53223663f774d33706a266fc7a55dfc44f378296631d318ea909f6ba9be410"
+    },
+    {
+      "path": "app/src/main/jniLibs/x86_64/libswresample.so",
+      "sha256": "30d548d3391fbef2fe34ca1841c41b3009f21e092bd8b5b2c373ceb18f2812b4"
+    },
+    {
+      "path": "app/src/main/jniLibs/x86_64/libswscale.so",
+      "sha256": "08bae96ccfb332c319a2dd5bf90bae0d2ed0caaf5ed1c89322812a14baa0e1ab"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/AmbientQuality.kt",
+      "sha256": "a7c8141773d34ccbbc57d561319080bb9b081e4333079a021a3f713e6ce3183d"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/AmbientView.kt",
+      "sha256": "8a5000e666451b94f8a5505383572cf4ad058539cff191ff308603864b9f8741"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/AniSkip.kt",
+      "sha256": "1ea0ba9b607ee6c5af3ac9d9cc50c073fae11a13332ecd3567f5ec95a4f3d39a"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/AppAppearance.kt",
+      "sha256": "1129a0a6632dda01baad3a6e94acfa06c843d57d1539f5048cfb8e3f03c175df"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/ControlGlyphs.kt",
+      "sha256": "bcf33f7c5aeda7e765f776cfb1ffa3382c33bfe38755544f3f7a397ab163dea6"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/Controls.kt",
+      "sha256": "ad61a33b553eafbab13b1a0d5dd3c854f83b2d0a164685de809288a66dbb09af"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/DeckUi.kt",
+      "sha256": "3cd87cb0c0c47f3c5db6db4cc38cb155db8ec3b1dc22ad6ae8e95af8b7bf5af8"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/DialogBounds.kt",
+      "sha256": "18066940083a15fffcec1dbbd00ecc53172203bcaab864479f68519f869ca7f8"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/Discovery.java",
+      "sha256": "ffe6d9dfd0d4f7ab8daabb772762fe24bb61bf4331e875d4f2f79e10d5cf4437"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/DuckMessages.kt",
+      "sha256": "f05a5b6b5145f37ea7d2ab3a858c38fbe7fe26a6ab603076d01fd44999641ef0"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/FolderScanner.kt",
+      "sha256": "e688a3859ad2f12c95c68261d2fc164f908408a32e5085f8276b29ce68c2b806"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/IconFamilies.kt",
+      "sha256": "5b5f654fd543ed06a96172b2ecc2b6566f361f74aaac0e4f78606d42b0d7cea7"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/MainActivity.kt",
+      "sha256": "a32f27e457c1093458171853ca5eed6576be9a2c5f54913e566cdc91adabde30"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/MediaCatalog.kt",
+      "sha256": "04b98c73646ce36ea47e602c3e918e128b2ab04b24d2fe8c614931bd0759f410"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/MediaLibrary.kt",
+      "sha256": "77588d599c0a72ad7671a4a9e760d480c48f304b4f9b21baad2525d621b932ce"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/NetworkClients.kt",
+      "sha256": "3977774aa4bb4a7ccc7e1c7ab3009c00b75f9937e4c18f82c25c6ada413162f8"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/NetworkSource.kt",
+      "sha256": "d19c69e3330330685dcf7922798b7cc3bee65fdd4dccdaa57ea3692df494d9ad"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/NetworkStore.kt",
+      "sha256": "6844c0392804f99a8fe2da017b5c3a0707971dba06c16d4f529344435acf91ea"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/NewVideos.kt",
+      "sha256": "04df592b4e5a27ecbdb2b6e8ce4eb1baea26e46aae4ad4be8a7a59d9b9fef820"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/OrangeControlIcons.kt",
+      "sha256": "6dbb591ec64b89f5b2ccbb97de2ebdc0132e6700b717106136d315fbc64a1f42"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/PlayerEngine.kt",
+      "sha256": "3dc12c7f62281490435ab258e36cf7d058196a4ed91c5a83ff5709780876a2d9"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/SeekPrecision.kt",
+      "sha256": "b63f851d42d4048144c6f3aa174717d27b9b8dab1a06027e5f907718b992258c"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/SettingsMigrations.kt",
+      "sha256": "0e36ff98ad075a590f1489873806925eee19004000449f3a4891962000446256"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/SettingsNavigator.kt",
+      "sha256": "2abecedafa1b31a04376dfc83aa739eb924f0acdce30e0cbd85d3bad6df556eb"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/ShaderCatalog.kt",
+      "sha256": "6886a31082c02ae206e90e6a1d018f21402709c983dfbe72cc42fe515d4e3f98"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/SharedNetworkFiles.kt",
+      "sha256": "b65096836cfec07965be39694e2277390bd2e6b4663ea00bd975fd8bca21483d"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/SkipIntervals.kt",
+      "sha256": "f3ba6482a0feb32f246a49a949f42f5e77b306c8de71ccd7d692f48c59467e8e"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/SmbShares.java",
+      "sha256": "cdd091c8be926400d1a9eab97b68c63a7361011b107f40c38ad41e7ab589cf08"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/Sources.java",
+      "sha256": "3c9b0b0778ffe91e35691d6679133a580953bb2703ab48fdedc39948eab5e5bc"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/SponsorBlock.kt",
+      "sha256": "d99335b24252dec03a284d4fc40af9455a2aff7cfd8d570edc66e686c0da265a"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/SubRip.java",
+      "sha256": "0b2eee5f1650a68d21b381240060afaeb095dbb683b674c0462abaa1e232c92b"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/ThumbnailCache.kt",
+      "sha256": "35e581aa52783e936056655d9497e19ddc3f24a594c188029f681212b7343ede"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/TorrentQuery.kt",
+      "sha256": "f0bd54f81b94e8f543f03cf2b4b2392b6e61ea67b6ce2c35aaf1b2486e03f87f"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/VideoGeometry.kt",
+      "sha256": "61504924811c7c52173909c5de0836728cdd61f7cb37346ea849b9e699f193d3"
+    },
+    {
+      "path": "app/src/main/java/neon/androidplayer/YoutubeLinks.kt",
+      "sha256": "ec5e671c2231e6ba01482479de55abba2e034ce68473d4afbe8f930f82030b8b"
+    },
+    {
+      "path": "app/src/main/java/is/xyz/mpv/MPVLib.kt",
+      "sha256": "bcc2e35e50e15597e0106b4851357907328e3bf331b41c1fd58bb75906bfaa97"
+    },
+    {
+      "path": "app/src/main/assets/licenses/Anime4K.txt",
+      "sha256": "5bad448b737378e3d0c977ad0d0521fa37ad279a7e76ea9a31d9257eeb6953f5"
+    },
+    {
+      "path": "app/src/main/assets/licenses/Deno.txt",
+      "sha256": "f62497fffecc0852960c8d3e6934b9db86d16396e9b604072e923892cae3a588"
+    },
+    {
+      "path": "app/src/main/assets/licenses/FSRCNN-training-MIT.txt",
+      "sha256": "a3877cc78b2f5819135bc419775a4afa98ce0c70d72360ed78fe3895fa1df2b5"
+    },
+    {
+      "path": "app/src/main/assets/licenses/LUCIDE.txt",
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    {
+      "path": "app/src/main/assets/licenses/memo.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "app/src/main/assets/licenses/mpv-android-MIT.txt",
+      "sha256": "a618084dcea6a9a555571ffc1c7dd828eb40c20c8287dc3c3cbf5831ce72c506"
+    },
+    {
+      "path": "app/src/main/assets/licenses/mpv-GPL.txt",
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    {
+      "path": "app/src/main/assets/licenses/openls-reference.txt",
+      "sha256": "9f7c45595488db2cae2543d6107e3a3bbca2277b9b52e6c3f3982dc9c6986352"
+    },
+    {
+      "path": "app/src/main/assets/licenses/prescalers.txt",
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    {
+      "path": "app/src/main/assets/licenses/quality-menu.txt",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "path": "app/src/main/assets/licenses/shaders-LGPL3.txt",
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    {
+      "path": "app/src/main/assets/licenses/sponsorblock.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "app/src/main/assets/licenses/sub-select.txt",
+      "sha256": "3e91171207f5f70b6a97264b6fbf4519fc3be3d44932ca4d62a962b4f4336582"
+    },
+    {
+      "path": "app/src/main/assets/licenses/thumbfast.txt",
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+    },
+    {
+      "path": "app/src/main/assets/licenses/TorrServer-GPL-3.0.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "app/src/main/assets/licenses/uosc-LGPL.txt",
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+    },
+    {
+      "path": "app/src/main/assets/licenses/UPSTREAM-RELEASE.txt",
+      "sha256": "64f1fd4a21d3e4318c51b3c2519645e060b015cbdcf2eb50f210552a12024f33"
+    },
+    {
+      "path": "app/src/main/assets/licenses/youtubedl-android-GPL-3.0.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "app/src/main/assets/licenses/yt-dlp.txt",
+      "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
+    },
+    {
+      "path": "app/src/main/assets/scripts/neon.lua",
+      "sha256": "47a6137a0a285e8e06b4a2b467721c9472dd065035371faadd7e1f5a7f8b54d5"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Ambient.glsl",
+      "sha256": "20196dea42c05e4b31e316d4795473e8ec7f2340328a473b064341d4bcfde811"
+    },
+    {
+      "path": "app/src/main/assets/shaders/FSRCNNX_x2_16-0-4-1.glsl",
+      "sha256": "d5a24a271e5d9a3f7f7a053b150c460a44c25b3cf7f770857d57cc3a2e1c9965"
+    },
+    {
+      "path": "app/src/main/assets/shaders/FSRCNNX_x2_8-0-4-1.glsl",
+      "sha256": "e800dbc5c1c95185cc82216c597724533ff5f2880179f256eef600f03e8dc2ae"
+    },
+    {
+      "path": "app/src/main/assets/shaders/KrigBilateral.glsl",
+      "sha256": "8a4798abb77b83646fce0d71985ddfd14c9806e3be486e8fc7f5a5a8bd940cb0"
+    },
+    {
+      "path": "app/src/main/assets/shaders/NeonAmbient.glsl",
+      "sha256": "460d5f232972f069d5d419dff06651aa11cdfa9461ed4abfd1e9c32eb588f94e"
+    },
+    {
+      "path": "app/src/main/assets/shaders/ravu-lite-ar-r3.hook",
+      "sha256": "59c7a71f24f1dc666f5a3865f180616fac564cc20f2223b0fb74db98bab0136d"
+    },
+    {
+      "path": "app/src/main/assets/shaders/SSimSuperRes.glsl",
+      "sha256": "a8b27115840c60045250411b375e0188000217258ad776eeb51724c97815460f"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_AutoDownscalePre_x2.glsl",
+      "sha256": "8c58291740146bd766a4d73f132775a797fe80f7d07919b5d767e27a5dc85656"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_AutoDownscalePre_x4.glsl",
+      "sha256": "5af62d8cd844916dc1126613e13bad3beab195787f93a71200b47c6ec78f2e41"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Clamp_Highlights.glsl",
+      "sha256": "a2a9bf7fbc1d75d09660ca2e701e4d7fb0cf5457b94da47e1825032fa2b3671a"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Darken_Fast.glsl",
+      "sha256": "d3adffc7249d6fb9c8474f5ac473f97e1d27501e130fd6d91425af6256be4a20"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Darken_HQ.glsl",
+      "sha256": "7506e41f3c2b031574897a74fc98a7fa478289747e6131b21d25fbc221460e13"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Darken_VeryFast.glsl",
+      "sha256": "a6046bd461026c02d01028c7678b3eee2a74426277dfafcc31b95fa89910c7ca"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Deblur_DoG.glsl",
+      "sha256": "480367048caca7520b6f66d4db731c96103677d0e5bad69d72adf46f58a59532"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Deblur_Original.glsl",
+      "sha256": "37e96b3225546ea4f2a6ec81cd6fac8f8f1774c62ba62b51ec5f93937d8f9f3d"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Denoise_Bilateral_Mean.glsl",
+      "sha256": "bdcbc73cecdbc2fda879824cad822c70cc89c9e93d747fa740c1301c3d270dee"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Denoise_Bilateral_Median.glsl",
+      "sha256": "5f9667ae9c2dbbcc460da5a12c5adfae72e7c72c595fa1cec13aa09cb5bd6f52"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Denoise_Bilateral_Mode.glsl",
+      "sha256": "1f20a48ff19bf50181ee1ad608defbcb9e5ad3c0d8d6760fd8e1834c194efcb4"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Restore_CNN_L.glsl",
+      "sha256": "d6efe215e6ee8af1ec560478a91afc1df83fac4ba43b2c806ee61ca2267ed674"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Restore_CNN_M.glsl",
+      "sha256": "67ea3ed26539e8de3b7d307688535d2ff17e8d147e11dda0247da7770dbecf41"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Restore_CNN_S.glsl",
+      "sha256": "97c24dc370ab300c108bfaa09db7f175aeff343674842c299cf3940a3d330427"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Restore_CNN_Soft_L.glsl",
+      "sha256": "8f2a5c73b526c6e4c67bce0366f7dcd7410bfa4a31e718240d86f53660788e63"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Restore_CNN_Soft_M.glsl",
+      "sha256": "a78a2c76898e08e09e442a9628c64208c26e8e15789649b8755223f009794c02"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Restore_CNN_Soft_S.glsl",
+      "sha256": "9f6867f2ef42786729522d86fe24147cb4ea145418e3974df70496acf52dc392"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Restore_CNN_Soft_UL.glsl",
+      "sha256": "41d71cad7b2f3af9086852fca70046f763272d2cb49dd83de9647d942866cac8"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Restore_CNN_Soft_VL.glsl",
+      "sha256": "094334b0e20c1a201fe4941c7c68de72451e5aee9efb5524d7fb82b12dca64b9"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Restore_CNN_UL.glsl",
+      "sha256": "81ec48ff700108c8e1571ed82d4527006ee200c05e94f8b7f836c02179169b40"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Restore_CNN_VL.glsl",
+      "sha256": "35036722733305cd4d4e57660b883bbe2569ba2914033c254327107d7b77e35e"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Thin_Fast.glsl",
+      "sha256": "6a77b7930b84b2fea7bdb4249f7fcdd1b8799803931c0c98f5994fd01f4390ff"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Thin_HQ.glsl",
+      "sha256": "026e245fb49b1d7ab549043d75fcfe9c1b6a5e3170323861fa9abfdbad5abe61"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Thin_VeryFast.glsl",
+      "sha256": "c7b82480644a1b71b0f519186c58ecffc8cbb629fd87ab952f7e2665a58f810c"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_CNN_x2_L.glsl",
+      "sha256": "db1fedf7be82f6fd9034e6bf39b64daf2b7576988bb584ec38f24f5236b1cd97"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_CNN_x2_M.glsl",
+      "sha256": "716e02098a68f0d648761f2b96b4dd139e1cb09b174bb369fca3aa34328fff7e"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_CNN_x2_S.glsl",
+      "sha256": "4c53ec2e287908f7ee7bcb266b0170421626d663576468b7d7dafc62962649a4"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_CNN_x2_UL.glsl",
+      "sha256": "fa7cf0ecc1cca84d8291bbff5a42b60f5816d57b4e97d42bc377235ac8db02e8"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_CNN_x2_VL.glsl",
+      "sha256": "5638fe31c37c151a3443fea3451a3ef91af073f4dbb9615f6c0d1e29db11493d"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_Deblur_DoG_x2.glsl",
+      "sha256": "2408b7d334803bae2e463f75d4e293146715609ed576dddfd22e2a76189eb161"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_Deblur_Original_x2.glsl",
+      "sha256": "4a88f9a4437aa5cca1e2055a45db533b58cf9c955763fb64cf38033f0f63904f"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_Denoise_CNN_x2_L.glsl",
+      "sha256": "6cc4604c9544fd4fd9e3a75fd797511bf5fe1e626e9e1dbcee03302823a63207"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_Denoise_CNN_x2_M.glsl",
+      "sha256": "8c72b042e2301fe66a45c3089720459148e2504cd72af16f9c0d5017ff14181e"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_Denoise_CNN_x2_S.glsl",
+      "sha256": "1a45ad3aa20d8368399f2fd46791deed957c2fd0a4afd131cc92516827abab93"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_Denoise_CNN_x2_UL.glsl",
+      "sha256": "38bd11e7e92ff1a615a274be912d6f2cfe67f5b43771f0383a91c6ab3d0f8cb6"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_Denoise_CNN_x2_VL.glsl",
+      "sha256": "359c48fe5a317fbc6b706ce368401eef496e84ed98abac7a43efebca2b65d79b"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_DoG_x2.glsl",
+      "sha256": "33dbf76d855575b7a99885885c2c7c692444cf776f22048b4a611dab178e66e3"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_DTD_x2.glsl",
+      "sha256": "b6597cace43fc9a6be57a8eebc540fe20caa8389fae0aad1157a9c15fc410ef3"
+    },
+    {
+      "path": "app/src/main/assets/shaders/Anime4K/Anime4K_Upscale_Original_x2.glsl",
+      "sha256": "ffb1a4a28c5ce80a3e932e9454917ea48a4ba31dadcf274714048693ce387919"
+    },
+    {
+      "path": "app/src/androidTest/assets/demo.mp4",
+      "sha256": "c3666fbd30f652aa4d7838be9dee467a706ae8171201f0d01d90aaad875b5bd8"
+    },
+    {
+      "path": "app/src/androidTest/assets/rotated-demo.mp4",
+      "sha256": "3d8412312a86e440898ecb17cb99094857992bc47edeb4c09a1ef2dc485b32b3"
+    },
+    {
+      "path": "app/src/androidTest/java/neon/androidplayer/AmbientSeamTest.kt",
+      "sha256": "03bf39032855b39ffa74953a61bc92a58d6b3671551e78424cd79d9175d8710a"
+    },
+    {
+      "path": "app/src/androidTest/java/neon/androidplayer/AppearanceTest.kt",
+      "sha256": "24e478a491945411301a9bc4231b2816be9f9bb9fbbf7056921892228bf83448"
+    },
+    {
+      "path": "app/src/androidTest/java/neon/androidplayer/ControlsUiTest.kt",
+      "sha256": "5f0df9f68813505b64798a044bdfa2db5b123c1609e26a98bd26cc35f7e57413"
+    },
+    {
+      "path": "app/src/androidTest/java/neon/androidplayer/FlexAndStylesTest.kt",
+      "sha256": "42fa3e7244cee8fec0d292511020ae904b3d25a0e90cf71de42c73caa899cbdf"
+    },
+    {
+      "path": "app/src/androidTest/java/neon/androidplayer/PlaybackInteractionTest.kt",
+      "sha256": "4e90fb0221462b8fd326090d7b9f90842ec0f35a0d3599864f2235ba512857bb"
+    },
+    {
+      "path": "app/src/androidTest/java/neon/androidplayer/PlayerSmokeTest.kt",
+      "sha256": "f5a648977fe92fe01f352b81ce884f28e67925bcc88a34a9f4bc1c19022fd5dd"
+    },
+    {
+      "path": "app/src/androidTest/java/neon/androidplayer/Release036Test.kt",
+      "sha256": "1d68d9485a754f526d405f6d464f0ebd3418ee8de37ce7a11b4d518070f389d5"
+    },
+    {
+      "path": "app/src/androidTest/java/neon/androidplayer/RemainingFeaturesTest.kt",
+      "sha256": "a4e26ee4c2ca4d529fc462483f78126a201e338c96a997506e0d8140f916f25b"
+    }
+  ]
+}

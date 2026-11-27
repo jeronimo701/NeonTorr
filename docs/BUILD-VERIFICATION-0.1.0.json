@@ -1,0 +1,45 @@
+{
+  "neontorr": "0.1.0",
+  "neon_player": "0.3.8",
+  "server_apks": [
+    {
+      "abi": "arm64-v8a",
+      "bytes": 85461847,
+      "server_sha256_verified": true
+    },
+    {
+      "abi": "armeabi-v7a",
+      "bytes": 84079951,
+      "server_sha256_verified": true
+    },
+    {
+      "abi": "x86_64",
+      "bytes": 88537329,
+      "server_sha256_verified": true
+    }
+  ],
+  "NeonTorr_unit_tests": {
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "NeonPlayer_unit_tests": {
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "original_modified_baseline_files": [
+    "CHANGELOG.md",
+    "ROADMAP.md",
+    "app/build.gradle",
+    "app/src/main/java/neon/androidplayer/MainActivity.kt",
+    "app/src/main/java/neon/androidplayer/NetworkClients.kt"
+  ],
+  "android35_x86_64": {
+    "NeonTorr": "2 tests passed: EmbeddedTorrSmokeTest, JacRedContractTest",
+    "NeonPlayer": "1 test passed: JacRedContractTest"
+  },
+  "live_jacred_kp178707": "HTTP403; live results not verified"
+}

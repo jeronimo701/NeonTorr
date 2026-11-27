@@ -1,0 +1,6 @@
+NeonTorr 0.1.0
+TorrServer MatriX.151 · GPL-3.0 · https://github.com/YouROK/TorrServer
+Commit d8ff8c76984e9998b7b1b22ee2280ca2a23ee76d
+Официальный сервер включён как отдельный исполняемый файл. Не модифицирован.
+Соответствующие исходники поставляются в архиве проекта: vendor/torrserver-MatriX.151.
+Лицензия доступна рядом в TorrServer-GPL-3.0.
