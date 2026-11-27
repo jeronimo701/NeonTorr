@@ -16,6 +16,9 @@
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <application android:extractNativeLibs="true" android:label="NeonTorr" android:theme="@style/NeonTheme" android:icon="@mipmap/ic_b1" android:roundIcon="@mipmap/ic_b1" android:banner="@drawable/neon_tv_banner" android:allowBackup="false" android:usesCleartextTraffic="true">
         <provider android:name=".NetworkFileProvider" android:authorities="${applicationId}.network" android:exported="false" android:grantUriPermissions="true" />
+        <provider android:name=".TorrentMetadataProvider" android:authorities="${applicationId}.torrents" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/torrent_export_paths" />
+        </provider>
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode" android:windowSoftInputMode="adjustNothing">
             <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="magnet"/></intent-filter>
             <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="application/x-bittorrent"/></intent-filter>

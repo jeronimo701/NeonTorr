@@ -4,11 +4,11 @@
 
 Отдельный Android-плеер на libmpv со встроенным TorrServer MatriX.151: поиск, библиотека и запуск просмотра из одного приложения.
 
-**[Скачать 0.7.3](https://github.com/jeronimo701/NeonTorr/releases/tag/v0.7.3) · [Последний релиз](https://github.com/jeronimo701/NeonTorr/releases/latest) · [Что изменилось](CHANGELOG.md) · [Все проекты](https://jeronimo701.github.io/)**
+**[Скачать 0.7.4](https://github.com/jeronimo701/NeonTorr/releases/tag/v0.7.4) · [Последний релиз](https://github.com/jeronimo701/NeonTorr/releases/latest) · [Что изменилось](CHANGELOG.md) · [Все проекты](https://jeronimo701.github.io/)**
 
 | Требования | Версия | Пакет |
 |---|---|---|
-| Android 9+ (см. ограничения) | 0.7.3 · debug APK | `app.neon.torr` |
+| Android 9+ (см. ограничения) | 0.7.4 · debug APK | `app.neon.torr` |
 
 ## Что умеет
 
@@ -22,11 +22,11 @@
 
 **Возможности Neon.** Темы Orange/Deck, дорожки, субтитры, шейдеры, SMB/FTP/SFTP и режимы управления для телефона и TV.
 
-## Что нового в 0.7.3
+## Что нового в 0.7.4
 
-- В каждой карточке «Моих торрентов» появилась отдельная кнопка «Смотреть», доступная также с пульта.
-- Список раздач закрывается перед выбором файла или серии: вложенное окно больше не остаётся позади библиотеки при запуске из настроек.
-- Запуск нажатием на строку раздачи сохранён.
+- В поиске и «Моих торрентах» добавлено «Открыть с помощью»: раздачу можно передать в другое приложение через системное меню Android.
+- Передаётся исходный magnet или файл .torrent. Для старых записей без исходника создаётся magnet по хешу раздачи.
+- Ссылки на видеопоток и учётные данные TorrServer в другое приложение не передаются.
 
 ## Установка
 
@@ -34,9 +34,9 @@
 
 | Файл | Скачать |
 |---|---|
-| `NeonTorr-0.7.3-arm64-v8a.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.3/NeonTorr-0.7.3-arm64-v8a.apk) |
-| `NeonTorr-0.7.3-armeabi-v7a.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.3/NeonTorr-0.7.3-armeabi-v7a.apk) |
-| `NeonTorr-0.7.3-x86_64.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.3/NeonTorr-0.7.3-x86_64.apk) |
+| `NeonTorr-0.7.4-arm64-v8a.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.4/NeonTorr-0.7.4-arm64-v8a.apk) |
+| `NeonTorr-0.7.4-armeabi-v7a.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.4/NeonTorr-0.7.4-armeabi-v7a.apk) |
+| `NeonTorr-0.7.4-x86_64.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.4/NeonTorr-0.7.4-x86_64.apk) |
 
 Сборки подписаны отладочным сертификатом. Для обновления поверх прежней установки подпись должна совпадать. Контрольные суммы — `SHA256SUMS.txt` в релизе.
 

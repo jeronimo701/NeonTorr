@@ -297,7 +297,7 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
     private fun openTorrentFile(uri:Uri){
         withTorr{c->work("Открываем торрент-файл",{
             val bytes=contentResolver.openInputStream(uri)?.use{input->val out=java.io.ByteArrayOutputStream();val buf=ByteArray(8192);while(true){val n=input.read(buf);if(n<0)break;require(out.size()+n<=8*1024*1024){"Торрент-файл больше 8 МБ"};out.write(buf,0,n)};out.toByteArray()}?:error("Файл недоступен")
-            TorrentApi.upload(c,bytes)
+            TorrentApi.upload(c,bytes).also{TorrentExports.save(this,it.getString("hash"),bytes)}
         }){torrentFiles(c,it)}}
     }
     private fun displayName(uri:Uri):String = runCatching {
@@ -1204,7 +1204,7 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
             val sorted=orderedTorrents(filtered,order)
             screen.status.text="$query · ${sorted.size} результатов"+if(sorted.size>500)" · показаны первые 500, меняй сортировку или фильтр"else ""
             screen.rows(sorted.take(500).map{hit->DeckRow(hit.title,"${size(hit.size)} · ${if(hit.seeds<0)"сиды: —"else "сиды: ${hit.seeds}"} · ${if(hit.peers<0)"пиры: —"else "пиры: ${hit.peers}"}",listOf(hit.tracker,if(hit.quality>0)"${hit.quality}p"else "",hit.videoType,if(hit.year>0)hit.year.toString()else "",hit.published.takeIf{torrentDate(it)!=Long.MIN_VALUE}?.substringBefore('T').orEmpty(),hit.voices.joinToString(" / "),if(hit.seasons.isEmpty())""else "Сезоны: ${hit.seasons.joinToString()}").filter{it.isNotBlank()}.joinToString(" · "),listOf(
-                "▶ Смотреть" to {torrentActions(hit,0){screen.dismiss()}},"＋ TorrServer" to {torrentActions(hit,1)}
+                "▶ Смотреть" to {torrentActions(hit,0){screen.dismiss()}},"＋ TorrServer" to {torrentActions(hit,1)},"Открыть с помощью" to {openTorrentWith(hit.link,hit.title)}
             ))},{index->torrentActions(sorted[index])})
         }
         screen.action("Сортировка"){choose("Сортировка",listOf("Больше сидов","Больше пиров","Сначала новые","Недавно обновлённые","Больше размер","Меньше размер","Выше качество","По названию")){order=listOf("seeds","peers","date","updated","size","sizeAsc","quality","name")[it];render()}}
@@ -1215,11 +1215,29 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
     private fun torrentActions(hit:TorrentHit,selected:Int?=null,onPlaying:()->Unit = {}){
         fun execute(choice:Int){withTorr{c->
         work(if(choice==0)"Добавление и получение файлов…" else "Добавление в TorrServer",{
-            var summary=TorrentApi.add(c,hit,choice==1||EmbeddedTorr.owns(c))
+            val summary=TorrentApi.add(c,hit,choice==1||EmbeddedTorr.owns(c))
+            TorrentExports.remember(this,summary.getString("hash"),hit.link)
             summary
         }){summary->if(choice==1)toast("Добавлено в TorrServer") else {onPlaying();torrentFiles(c,summary)}}
         }}
-        if(selected==null)choose(hit.title,listOf("Воспроизвести через TorrServer","Добавить в библиотеку TorrServer")){execute(it)}else execute(selected)
+        if(selected==null)choose(hit.title,listOf("Воспроизвести через TorrServer","Добавить в библиотеку TorrServer","Открыть с помощью")){if(it==2)openTorrentWith(hit.link,hit.title)else execute(it)}else execute(selected)
+    }
+    private fun openTorrentWith(reference:String,title:String){
+        fun launch(uri:Uri){
+            val target=Intent(Intent.ACTION_VIEW).apply{
+                if(uri.scheme=="content"){
+                    setDataAndType(uri,"application/x-bittorrent");clipData=ClipData.newRawUri(title,uri);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }else data=uri
+                putExtra(Intent.EXTRA_TITLE,title)
+            }
+            val chooser=Intent.createChooser(target,"Открыть торрент с помощью").apply{
+                putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS,arrayOf(ComponentName(this@MainActivity,MainActivity::class.java)))
+                if(uri.scheme=="content"){clipData=target.clipData;addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)}
+            }
+            runCatching{startActivity(chooser)}.onFailure{errorDialog("Не найдено приложение для открытия торрента. Установи торрент-клиент с поддержкой magnet / .torrent")}
+        }
+        if(reference.startsWith("magnet:")||reference.startsWith("content:"))runCatching{TorrentExports.prepare(this,reference)}.onSuccess{launch(it)}.onFailure{errorDialog(it.message?:"Не удалось передать торрент")}
+        else work("Подготовка torrent-файла",{TorrentExports.prepare(this,reference)}){launch(it)}
     }
     private fun withTorr(done:(Connection)->Unit){
         val value=torr?:EmbeddedTorr.connection(this)
@@ -1266,8 +1284,9 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
                         }}.setNegativeButton("Отмена",null).show()
                 }
                 fun watch(row:JSONObject){screen.dismiss();torrentFiles(c,row)}
-                screen.rows(rows.map{row->DeckRow(row.optString("title",row.optString("hash")),size(row.optLong("torrent_size",-1)),actions=listOf("Смотреть" to {watch(row)},"Удалить" to {remove(row)}))},
-                    {i->watch(rows[i])},{i->screen.dismiss();choose(rows[i].optString("title"),listOf("Выбрать файл","Удалить раздачу")){if(it==0)watch(rows[i])else remove(rows[i])}})
+                fun external(row:JSONObject){runCatching{TorrentExports.reference(this,row)}.onSuccess{openTorrentWith(it,row.optString("title"))}.onFailure{errorDialog(it.message?:"Не удалось передать торрент")}}
+                screen.rows(rows.map{row->DeckRow(row.optString("title",row.optString("hash")),size(row.optLong("torrent_size",-1)),actions=listOf("Смотреть" to {watch(row)},"Открыть с помощью" to {external(row)},"Удалить" to {remove(row)}))},
+                    {i->watch(rows[i])},{i->screen.dismiss();choose(rows[i].optString("title"),listOf("Выбрать файл","Открыть с помощью","Удалить раздачу")){when(it){0->watch(rows[i]);1->external(rows[i]);2->remove(rows[i])}}})
                 if(!screen.isShowing)screen.show()
             }}
             screen.action("Обновить"){refresh()};refresh()
