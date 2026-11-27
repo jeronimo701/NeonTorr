@@ -1,0 +1,6 @@
+# Verified unchanged public upstream fixtures/examples/config at pinned TorrServer commit.
+f61a3d9ea26d0499fe5ad9ce78c51efa68467dad:vendor/torrserver-MatriX.151/README.md:curl-auth-user:734
+f61a3d9ea26d0499fe5ad9ce78c51efa68467dad:vendor/torrserver-MatriX.151/README.md:curl-auth-user:736
+f61a3d9ea26d0499fe5ad9ce78c51efa68467dad:vendor/torrserver-MatriX.151/server/web/pages/template/pages/index.html:gcp-api-key:1
+f61a3d9ea26d0499fe5ad9ce78c51efa68467dad:vendor/torrserver-MatriX.151/server/web/sslcerts/manage_test.go:private-key:62
+f61a3d9ea26d0499fe5ad9ce78c51efa68467dad:vendor/torrserver-MatriX.151/web/public/index.html:gcp-api-key:55
