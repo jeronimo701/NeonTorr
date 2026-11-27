@@ -1,0 +1,46 @@
+{
+  "neontorr": "0.7.2",
+  "neon_player": "0.3.8",
+  "server_apks": [
+    {
+      "abi": "arm64-v8a",
+      "bytes": 85511350,
+      "server_sha256_verified": true
+    },
+    {
+      "abi": "armeabi-v7a",
+      "bytes": 84129454,
+      "server_sha256_verified": true
+    },
+    {
+      "abi": "x86_64",
+      "bytes": 88586832,
+      "server_sha256_verified": true
+    }
+  ],
+  "NeonTorr_unit_tests": {
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "NeonPlayer_unit_tests": {
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "original_modified_baseline_files": [
+    "CHANGELOG.md",
+    "ROADMAP.md",
+    "app/build.gradle",
+    "app/src/main/java/neon/androidplayer/MainActivity.kt",
+    "app/src/main/java/neon/androidplayer/NetworkClients.kt"
+  ],
+  "android35_x86_64": {
+    "NeonTorr": "4 EmbeddedTorrentWorkflowTest tests passed: settings/local video do not start server; Activity close kills owned process; saved torrent metadata reload and removal; no-peer preload cancellation preserves entry",
+    "NeonPlayer": "0.3.8: JacRedContractTest previously passed; not modified in 0.7.2 work"
+  },
+  "not_verified_on_device": "ARM/TV; actual external torrent data buffering and playback",
+  "live_jacred_kp178707": "HTTP403; live results not verified"
+}

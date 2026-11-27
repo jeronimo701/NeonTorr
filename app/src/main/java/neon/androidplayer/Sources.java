@@ -177,7 +177,7 @@ final class Sources {
                 JSONObject item = files.optJSONObject(i);
                 if (item == null || !item.has("id")) continue;
                 String path = item.optString("path");
-                if (media(path)) out.add(new Entry(path, path, false, item.getInt("id")));
+                if (media(path)) out.add(new Entry(path, path, false, item.getInt("id"), item.optLong("length", -1)));
             }
             return out;
         }

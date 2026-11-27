@@ -104,6 +104,7 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
     private var mode="auto"
     private var activeBridge:StreamBridge?=null
     private var connection:Connection?=null
+    private var torrentPreparation:TorrentPreparation?=null
     private var torr:Connection?=null
     private var sourceGeneration=0
     private var sponsorId:String?=null
@@ -346,12 +347,13 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
             samples=prefs.getInt("ambientPoints",quality.points),refreshMs=quality.intervalMs,blurPasses=quality.passes,edgeBlend=prefs.getInt("edgeBlend",70))
     }}
     private fun leavePlayback(){
+        torrentPreparation?.cancel();EmbeddedTorr.stop(this)
         handler.removeCallbacks(autoLock);autoLockAt=0;controlGesture=false;controlsRebuildPending=false;saveProgress();cacheCover();engine.pause();viewing=false;hidden=false;orientationJob?.cancel();manualOrientation=false;levelMode=false
         if(!tv())requestedOrientation=libraryOrientation
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         renderSkip();ambient?.pause();ambient?.visibility=View.GONE;home.visibility=View.VISIBLE;controls?.visibility=View.GONE;buildHome()
     }
-    private fun confirmExit(){PlayerAlertBuilder(this).setTitle("Выйти из NeonTorr?").setPositiveButton("Выйти"){_,_->saveProgress();finish()}.setNegativeButton("Остаться",null).show()}
+    private fun confirmExit(){PlayerAlertBuilder(this).setTitle("Выйти из NeonTorr?").setPositiveButton("Выйти"){_,_->torrentPreparation?.cancel();operation?.cancel();EmbeddedTorr.stop(this);saveProgress();finish()}.setNegativeButton("Остаться",null).show()}
     private fun duckTapped(view:View){
         val now=SystemClock.elapsedRealtime();duckTaps=if(now-lastDuckTap<1500)duckTaps+1 else 1;lastDuckTap=now
         view.animate().cancel();view.animate().rotationBy(if(duckTaps%2==0)-12f else 12f).scaleX(1.15f).scaleY(1.15f).setDuration(100).withEndAction{view.animate().rotation(0f).scaleX(1f).scaleY(1f).setDuration(160).start()}.start()
@@ -385,6 +387,7 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
     private fun play(location:String,title:String,headers:Map<String,String> = emptyMap(),bridge:StreamBridge?=null,media:MediaRef?=null,resume:Double=0.0,coverKey:String?=null){
         if(!initialized){bridge?.close();return}
         if(youtubeHost(location)){bridge?.close();openYoutube(media?:MediaRef(location,title),resume);return}
+        if(media==null||runCatching{NetworkSource.read(media)?.connection?.let{EmbeddedTorr.owns(it)}}.getOrNull()!=true)EmbeddedTorr.stop(this)
         pendingWebAudio=null
         handler.removeCallbacks(autoLock);autoLockAt=0;controlGesture=false;controlsRebuildPending=false;libraryNav?.close();saveProgress();currentMedia=media;currentCoverRef=media?:coverKey?.let{MediaRef(it,title)};pendingResume=resume;if(media==null){queue=emptyList();queueIndex=-1}
         if(!viewing)libraryOrientation=requestedOrientation
@@ -746,8 +749,8 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
     }
     private fun cycleMode(){mode=if(tv())"phone" else "tv";prefs.edit().putString("mode",mode).apply();picture();rebuildControls();if(!viewing)buildHome();toast(if(tv())"Android TV" else "Телефон / планшет")}
     override fun onConfigurationChanged(newConfig:Configuration){super.onConfigurationChanged(newConfig);restoreScale();picture();rebuildControls();resizeDialogs();if(!viewing)buildHome()}
-    override fun onStop(){if(EmbeddedTorr.status=="Работает")startService(Intent(this,EmbeddedTorrService::class.java).setAction("idle"));handler.removeCallbacks(autoLock);autoLockAt=0;if(initialized){saveProgress();cacheCover();engine.pause();ambient?.pause()};super.onStop()}
-    override fun onDestroy(){if(isFinishing)EmbeddedTorr.stop(this);boundDialogs.keys.toList().forEach{runCatching{it.dismiss()}};boundDialogs.clear();libraryNav?.close();networkCallback?.let{runCatching{getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(it)}};settingsNav?.close();ambient?.close();handler.removeCallbacksAndMessages(null);operation?.cancel();if(::engine.isInitialized)engine.destroy();activeBridge?.let{runCatching{it.close()}};super.onDestroy()}
+    override fun onStop(){if(EmbeddedTorr.status in listOf("Работает","Запускается"))startService(Intent(this,EmbeddedTorrService::class.java).setAction("idle"));handler.removeCallbacks(autoLock);autoLockAt=0;if(initialized){saveProgress();cacheCover();engine.pause();ambient?.pause()};super.onStop()}
+    override fun onDestroy(){torrentPreparation?.cancel();if(isFinishing)EmbeddedTorr.stop(this);boundDialogs.keys.toList().forEach{runCatching{it.dismiss()}};boundDialogs.clear();libraryNav?.close();networkCallback?.let{runCatching{getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(it)}};settingsNav?.close();ambient?.close();handler.removeCallbacksAndMessages(null);operation?.cancel();if(::engine.isInitialized)engine.destroy();activeBridge?.let{runCatching{it.close()}};super.onDestroy()}
 
     private fun saveProgress(){
         if(!initialized)return
@@ -766,7 +769,11 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
                 val actual=source.copy(connection=c.copy(path=source.connection.path)).media(media.title,media.folder,media.bytes)
                 if(index !in queue.indices)return
                 queue=queue.toMutableList().also{it[index]=actual}
-                if(c.type=="TorrServer")ensureTorr(c){queueIndex=index;play(c.torr().stream(source.hash,Sources.Entry(media.title,source.path,false,source.index)),media.title,c.torr().headers(),media=actual,resume=position)}
+                if(c.type=="TorrServer")ensureTorr(c){
+                    torrentTask(c,source.hash,"Подготовка к просмотру",{session,update->session.preload(Sources.Entry(media.title,source.path,false,source.index,media.bytes),update)}){
+                        queueIndex=index;play(c.torr().stream(source.hash,Sources.Entry(media.title,source.path,false,source.index)),media.title,c.torr().headers(),media=actual,resume=position)
+                    }
+                }
                 else work("Подключение: ${media.title}",{StreamBridge(RemoteClients.file(c.copy(fingerprint=prefs.getString("ssh.${c.host}:${c.port}",c.fingerprint)!!),RemoteEntry(media.title,source.path,false,media.bytes)))},source=c,reconnect={connected(it.copy(path=source.connection.path))}){bridge->queueIndex=index;play(bridge.url,media.title,bridge=bridge,media=actual,resume=position)}
             }
             withSourceConnection(source.connection){connected(it)}
@@ -968,13 +975,51 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
         DeckRow("Поиск торрентов","Название, Кинопоиск или IMDb"),
         DeckRow("Серверы в локальной сети","SMB и внешние TorrServer")
     ),{i->when(i){
-        0->{torr=EmbeddedTorr.connection(this);ensureTorr(torr!!){toast("Встроенный TorrServer работает")}}
+        0->{torr=EmbeddedTorr.connection(this);settingsNav?.push{embeddedTorrSettingsPage()}}
         1->withTorr{browseTorr(it)}
         2->choose("Буфер в памяти",listOf("64 МБ · экономный","128 МБ · средний","256 МБ · большой")){EmbeddedTorr.setCache(this,listOf(64,128,256)[it]);toast("Буфер применится при следующем запуске сервера")}
         3->{EmbeddedTorr.stop(this);toast("Сервер остановлен")}
         4->connectionDialog("TorrServer"){torr=it;toast("Выбран удалённый сервер. Встроенный можно вернуть первым пунктом")}
         5->searchSettings();6->searchDialog();7->networkSources()
     }})
+    private fun embeddedTorrSettingsPage():SettingsPage {
+        fun flag(key:String,default:Boolean)=if(EmbeddedTorr.enabled(this,key,default))"Включено"else "Выключено"
+        fun number(title:String,key:String,default:Int,values:List<Int>,labels:List<String> = values.map{it.toString()}){
+            selectOption(title,labels,{values.indexOf(EmbeddedTorr.number(this,key,default))}){EmbeddedTorr.number(this,key,values[it],true)}
+        }
+        return SettingsPage("Встроенный TorrServer",listOf(
+            DeckRow("Состояние",EmbeddedTorr.status+" · MatriX.151 · только на этом устройстве"),
+            DeckRow("Память и запуск",section=true),
+            DeckRow("Буфер в памяти","${EmbeddedTorr.cacheMb(this)} МБ · видео на диск не сохраняется"),
+            DeckRow("Предзагрузка","${EmbeddedTorr.number(this,"preload",12)}% буфера перед запуском"),
+            DeckRow("Чтение вперёд","${EmbeddedTorr.number(this,"readAhead",95)}% буфера"),
+            DeckRow("Соединения и скорость",section=true),
+            DeckRow("Соединений с пирами","${EmbeddedTorr.number(this,"connections",40)}"),
+            DeckRow("Лимит загрузки",EmbeddedTorr.number(this,"downloadLimit",0).let{if(it==0)"Без ограничения"else "$it КиБ/с"}),
+            DeckRow("Лимит отдачи",EmbeddedTorr.number(this,"uploadLimit",0).let{if(it==0)"Без ограничения"else "$it КиБ/с"}),
+            DeckRow("Отдача другим пирам",flag("upload",true),selected=EmbeddedTorr.enabled(this,"upload",true)),
+            DeckRow("DHT · поиск пиров",flag("dht",true),selected=EmbeddedTorr.enabled(this,"dht",true)),
+            DeckRow("PEX · обмен пирами",flag("pex",true),selected=EmbeddedTorr.enabled(this,"pex",true)),
+            DeckRow("IPv6",flag("ipv6",false),selected=EmbeddedTorr.enabled(this,"ipv6",false)),
+            DeckRow("Обязательное шифрование","${flag("encrypt",false)} · может сократить число доступных пиров",selected=EmbeddedTorr.enabled(this,"encrypt",false)),
+            DeckRow("Таймаут неактивной раздачи","${EmbeddedTorr.number(this,"timeout",60)} с"),
+            DeckRow("Управление",section=true),
+            DeckRow("Остановить сервер","Прервать просмотр торрента и освободить RAM-буфер"),
+            DeckRow("Мои торренты","Выбор файлов и удаление раздач")
+        ),{i->when(i){
+            2->selectOption("Буфер RAM",listOf("64 МБ","128 МБ","256 МБ"),{listOf(64,128,256).indexOf(EmbeddedTorr.cacheMb(this))}){EmbeddedTorr.setCache(this,listOf(64,128,256)[it])}
+            3->number("Предзагрузка","preload",12,listOf(5,12,25,50),listOf("5% · быстрее старт","12% · по умолчанию","25% · запас","50% · большой запас"))
+            4->number("Чтение вперёд","readAhead",95,listOf(25,50,75,95))
+            6->number("Соединений","connections",40,listOf(20,40,80,120,200))
+            7->number("Загрузка · КиБ/с","downloadLimit",0,listOf(0,512,1024,2048,4096,8192),listOf("Без ограничения","512","1024","2048","4096","8192"))
+            8->number("Отдача · КиБ/с","uploadLimit",0,listOf(0,128,256,512,1024,2048),listOf("Без ограничения","128","256","512","1024","2048"))
+            9->EmbeddedTorr.toggle(this,"upload",true);10->EmbeddedTorr.toggle(this,"dht",true);11->EmbeddedTorr.toggle(this,"pex",true)
+            12->EmbeddedTorr.toggle(this,"ipv6",false);13->EmbeddedTorr.toggle(this,"encrypt",false)
+            14->number("Таймаут · секунды","timeout",60,listOf(30,60,120,300))
+            16->{torrentPreparation?.cancel();operation?.cancel();if(viewing&&runCatching{currentMedia?.let{NetworkSource.read(it)?.connection?.let{c->EmbeddedTorr.owns(c)}}}.getOrNull()==true)engine.pause();EmbeddedTorr.stop(this);toast("Сервер остановлен")}
+            17->{torr=EmbeddedTorr.connection(this);withTorr{browseTorr(it)}}
+        }},"Без запуска сервера · изменения применятся после его остановки и нового открытия торрента")
+    }
     private fun aboutPage()=SettingsPage("О приложении",listOf(
         DeckRow("NeonTorr ${BuildConfig.VERSION_NAME}","Видеоплеер для телефона, планшета, раскладушки и Android TV.",iconDrawable=R.mipmap.ic_b4),
         DeckRow("Смотри откуда удобно","Файлы на устройстве, YouTube и прямые потоки, папки SMB / FTP / SFTP и торренты через TorrServer."),
@@ -1171,10 +1216,7 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
         fun execute(choice:Int){withTorr{c->
         work(if(choice==0)"Добавление и получение файлов…" else "Добавление в TorrServer",{
             var summary=TorrentApi.add(c,hit,choice==1||EmbeddedTorr.owns(c))
-            if(choice==0){val hash=summary.getString("hash");var files=TorrentApi.files(c,hash,summary);var attempts=0
-                while(files.isEmpty()&&attempts++<20){Thread.sleep(1000);summary=JSONObject(c.torr().let{jsonHttp(checkedBase(c.host)+"/torrents",JSONObject().put("action","get").put("hash",hash),it.headers())});files=TorrentApi.files(c,hash,summary)}
-                if(files.isEmpty())throw java.io.IOException("TorrServer ещё не получил метаданные. Открой торрент в библиотеке позже")
-            };summary
+            summary
         }){summary->if(choice==1)toast("Добавлено в TorrServer") else {onPlaying();torrentFiles(c,summary)}}
         }}
         if(selected==null)choose(hit.title,listOf("Воспроизвести через TorrServer","Добавить в библиотеку TorrServer")){execute(it)}else execute(selected)
@@ -1203,7 +1245,7 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
     override fun onResume(){
         super.onResume()
         if(initialized){if(android.provider.Settings.System.canWrite(this))window.attributes=window.attributes.apply{screenBrightness=-1f};if(!viewing)buildHome()else updateAmbient();handler.removeCallbacks(syncLevels);handler.post(syncLevels);if(hidden)armAutoLock()}
-        if(EmbeddedTorr.status=="Работает")startService(Intent(this,EmbeddedTorrService::class.java))
+        if(EmbeddedTorr.status in listOf("Работает","Запускается"))startService(Intent(this,EmbeddedTorrService::class.java))
         else if(initialized&&viewing&&queueIndex in queue.indices){
             val source=runCatching{NetworkSource.read(queue[queueIndex])}.getOrNull()
             if(source!=null&&EmbeddedTorr.owns(source.connection)){
@@ -1211,10 +1253,53 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
             }
         }
     }
-    private fun browseTorr(c:Connection){if(viewing)leavePlayback();work("TorrServer",{TorrentApi.list(c)}){rows->if(rows.isEmpty())toast("Библиотека TorrServer пуста")else choose("TorrServer",rows.map{it.optString("title",it.optString("hash"))}){torrentFiles(c,rows[it])}}}
-    private fun torrentFiles(c:Connection,summary:JSONObject){val hash=summary.optString("hash");if(hash.isBlank()){errorDialog("TorrServer не сообщил hash торрента");return};work("Файлы торрента",{TorrentApi.files(c,hash,summary)}){files->
-        if(files.isEmpty())toast("Нет файлов для воспроизведения. Возможно, ещё загружаются метаданные")else choose("Выбери файл",files.map{it.label()}){index->startQueue(files.map{f->NetworkSource(c,f.path(),hash,f.index()).media(f.label(),bytes=f.size())},index)}
-    }}
+    private fun browseTorr(c:Connection){
+        if(viewing)leavePlayback()
+        ensureTorr(c){
+            val screen=DeckScreen(this,"Мои торренты","Нажми раздачу для выбора файла. Долгое нажатие — действия.")
+            fun refresh(){work("Мои торренты",{TorrentApi.list(c)}){rows->
+                screen.status.text=if(rows.isEmpty())"Пока пусто · добавь magnet или найди торрент"else "Раздач: ${rows.size} · долгое нажатие — действия"
+                fun remove(row:JSONObject){val hash=row.optString("hash")
+                    PlayerAlertBuilder(this).setTitle("Удалить раздачу?").setMessage(row.optString("title")+"\nЗапись будет удалена из TorrServer, её буфер освободится.")
+                        .setPositiveButton("Удалить"){_,_->work("Удаляем раздачу",{jsonHttp(c.host+"/torrents",JSONObject().put("action","rem").put("hash",hash),c.torr().headers())}){
+                            if(runCatching{currentMedia?.let{NetworkSource.read(it)?.hash==hash}}.getOrDefault(false)==true&&viewing){engine.command("stop");leavePlayback();screen.dismiss()}else refresh()
+                        }}.setNegativeButton("Отмена",null).show()
+                }
+                screen.rows(rows.map{row->DeckRow(row.optString("title",row.optString("hash")),size(row.optLong("torrent_size",-1)),actions=listOf("Удалить" to {remove(row)}))},
+                    {i->torrentFiles(c,rows[i]){screen.dismiss()}},{i->choose(rows[i].optString("title"),listOf("Выбрать файл","Удалить раздачу")){if(it==0)torrentFiles(c,rows[i]){screen.dismiss()}else remove(rows[i])}})
+                if(!screen.isShowing)screen.show()
+            }}
+            screen.action("Обновить"){refresh()};refresh()
+        }
+    }
+    private fun torrentFiles(c:Connection,summary:JSONObject,onSelected:()->Unit={}){
+        val hash=summary.optString("hash");if(hash.isBlank()){errorDialog("TorrServer не сообщил hash торрента");return}
+        torrentTask(c,hash,"Файлы торрента",{session,update->session.files(update)}){files->
+            choose("Выбери файл",files.map{it.label()}){index->onSelected();startQueue(files.map{f->NetworkSource(c,f.path(),hash,f.index()).media(f.label(),bytes=f.size())},index)}
+        }
+    }
+    private fun <T> torrentTask(c:Connection,hash:String,title:String,task:suspend (TorrentPreparation,(TorrentLoading)->Unit)->T,done:(T)->Unit){
+        if(operation?.isActive==true){toast("Дождись текущей операции");return}
+        val session=TorrentPreparation(c,hash);torrentPreparation=session
+        val box=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(dp(20),dp(14),dp(20),dp(12))}
+        val text=deckText("Получаем данные…",15);val bar=ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply{max=100;isIndeterminate=true;progressTintList=android.content.res.ColorStateList.valueOf(ACCENT);indeterminateTintList=android.content.res.ColorStateList.valueOf(ACCENT)}
+        box.addView(text);box.addView(bar,LinearLayout.LayoutParams(-1,dp(12)).apply{topMargin=dp(16)})
+        val progress=PlayerAlertBuilder(this).setTitle(title).setView(box).setNegativeButton("Отмена"){_,_->session.cancel();operation?.cancel()}.create()
+        progress.setCanceledOnTouchOutside(false);progress.setOnCancelListener{session.cancel();operation?.cancel()}
+        val job=lifecycleScope.launch(start=CoroutineStart.LAZY){
+            try {
+                val result=task(session){state->
+                    bar.isIndeterminate=state.percent==null;state.percent?.let{bar.setProgress(it,true)}
+                    text.text=state.phase+"\n"+(state.percent?.let{"$it% · ${size(state.loaded)} / ${size(state.target)}\n"}?:"")+"${size(state.speed)}/с · пиры: ${state.peers} · сиды: ${state.seeds}"
+                }
+                progress.dismiss();operation=null;torrentPreparation=null
+                if(!isFinishing)done(result)
+            }catch(cancel:CancellationException){session.cancel();throw cancel}
+            catch(e:Exception){session.cancel();if(!isFinishing)errorDialog(e.message?:"Не удалось подготовить торрент")}
+            finally{progress.dismiss();if(torrentPreparation===session)torrentPreparation=null;if(operation==currentCoroutineContext()[Job])operation=null}
+        }
+        operation=job;progress.show();job.start()
+    }
     private fun connectionDialog(type:String,initialHost:String?=null,initialConnection:Connection?=null,done:((Connection)->Unit)?=null){
         val prefix="conn.$type.";val defaultPort=when(type){"SMB"->445;"FTP"->21;"SFTP"->22;else->8090}
         val remembered=initialConnection?:networkStore.servers().firstOrNull{it.type==type&&it.host==(initialHost?:prefs.getString(prefix+"host",""))}
@@ -1564,3 +1649,4 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
     private fun toast(text:String){Toast.makeText(this,text,Toast.LENGTH_LONG).show()}
     private fun size(bytes:Long)=when{bytes<0->"размер неизвестен";bytes>=1024*1024*1024->"%.1f ГБ".format(bytes.toDouble()/(1024*1024*1024));bytes>=1024*1024->"%.1f МБ".format(bytes.toDouble()/(1024*1024));else->"${bytes/1024} КБ"}
 }
+

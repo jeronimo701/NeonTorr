@@ -14,6 +14,7 @@ object EmbeddedTorr {
     const val PORT = 8098
     @Volatile var status = "Остановлен"
         internal set
+    @Volatile internal var terminating:java.lang.Process?=null
     private fun prefs(c:Context)=c.getSharedPreferences("embedded-torr",Context.MODE_PRIVATE)
     @Synchronized fun connection(c:Context):Connection {
         val p=prefs(c)
@@ -23,6 +24,21 @@ object EmbeddedTorr {
     fun owns(c:Connection)=c.type=="TorrServer" && c.host.trimEnd('/')=="http://127.0.0.1:$PORT" && c.user=="neontorr"
     fun cacheMb(c:Context)=prefs(c).getInt("cacheMb",64).coerceIn(64,256)
     fun setCache(c:Context,mb:Int){prefs(c).edit().putInt("cacheMb",mb.coerceIn(64,256)).apply()}
+    fun number(c:Context,key:String,fallback:Int)=prefs(c).getInt(key,fallback)
+    fun number(c:Context,key:String,value:Int,save:Boolean){check(save);prefs(c).edit().putInt(key,value).apply()}
+    fun enabled(c:Context,key:String,fallback:Boolean)=prefs(c).getBoolean(key,fallback)
+    fun toggle(c:Context,key:String,fallback:Boolean){prefs(c).edit().putBoolean(key,!enabled(c,key,fallback)).apply()}
+    fun configuration(c:Context,base:JSONObject)=base
+        .put("CacheSize",cacheMb(c)*1024L*1024L).put("PreloadCache",number(c,"preload",12).coerceIn(5,50))
+        .put("ReaderReadAHead",number(c,"readAhead",95).coerceIn(5,100))
+        .put("ConnectionsLimit",number(c,"connections",40).coerceIn(10,200))
+        .put("DownloadRateLimit",number(c,"downloadLimit",0).coerceAtLeast(0))
+        .put("UploadRateLimit",number(c,"uploadLimit",0).coerceAtLeast(0))
+        .put("TorrentDisconnectTimeout",number(c,"timeout",60).coerceIn(30,300))
+        .put("DisableDHT",!enabled(c,"dht",true)).put("DisablePEX",!enabled(c,"pex",true))
+        .put("EnableIPv6",enabled(c,"ipv6",false)).put("ForceEncrypt",enabled(c,"encrypt",false))
+        .put("DisableUpload",!enabled(c,"upload",true))
+        .put("UseDisk",false).put("EnableDLNA",false).put("EnableBonjour",false).put("DisableUPNP",true)
     fun start(c:Context){if(status!="Работает")status="Запускается";c.startForegroundService(Intent(c,EmbeddedTorrService::class.java))}
     fun stop(c:Context){c.stopService(Intent(c,EmbeddedTorrService::class.java))}
     fun await(c:Context):Connection {
@@ -69,6 +85,7 @@ class EmbeddedTorrService:Service() {
             val dir=File(filesDir,"torrserver").apply{mkdirs()}
             val c=EmbeddedTorr.connection(this)
             File(dir,"accs.db").writeText(JSONObject().put(c.user,c.password).toString())
+            EmbeddedTorr.terminating?.let{if(!it.waitFor(3,java.util.concurrent.TimeUnit.SECONDS)){it.destroyForcibly();it.waitFor(1,java.util.concurrent.TimeUnit.SECONDS)}}
             val process=synchronized(guard){
                 if(stopping)return
                 ProcessBuilder(binary.absolutePath,"-p",EmbeddedTorr.PORT.toString(),"-i","127.0.0.1","-d",dir.absolutePath,"-a")
@@ -83,9 +100,7 @@ class EmbeddedTorrService:Service() {
                 if(!ready)Thread.sleep(200)
             }
             check(ready){"Порт ${EmbeddedTorr.PORT} недоступен или занят другим приложением"}
-            val settings=JSONObject(jsonHttp(c.host+"/settings",JSONObject().put("action","get"),c.torr().headers()))
-                .put("CacheSize",EmbeddedTorr.cacheMb(this)*1024L*1024L).put("PreloadCache",12)
-                .put("UseDisk",false).put("EnableDLNA",false).put("EnableBonjour",false).put("DisableUPNP",true)
+            val settings=EmbeddedTorr.configuration(this,JSONObject(jsonHttp(c.host+"/settings",JSONObject().put("action","get"),c.torr().headers())))
             jsonHttp(c.host+"/settings",JSONObject().put("action","set").put("sets",settings),c.torr().headers())
             if(stopping)return
             EmbeddedTorr.status="Работает"
@@ -98,7 +113,11 @@ class EmbeddedTorrService:Service() {
     override fun onDestroy(){
         stopping=true;handler.removeCallbacksAndMessages(null)
         val process=synchronized(guard){child.also{child=null}}
-        Thread({process?.destroy();if(process!=null&&!process.waitFor(2,java.util.concurrent.TimeUnit.SECONDS))process.destroyForcibly()},"NeonTorr-stop").start()
+        EmbeddedTorr.terminating=process
+        Thread({if(process!=null){
+            Thread({runCatching{process.destroy()}},"NeonTorr-terminate").start()
+            if(!process.waitFor(2,java.util.concurrent.TimeUnit.SECONDS))process.destroyForcibly()
+        }},"NeonTorr-stop").start()
         if(!EmbeddedTorr.status.startsWith("Ошибка"))EmbeddedTorr.status="Остановлен"
         super.onDestroy()
     }

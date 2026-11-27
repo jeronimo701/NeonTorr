@@ -4,11 +4,11 @@
 
 Отдельный Android-плеер на libmpv со встроенным TorrServer MatriX.151: поиск, библиотека и запуск просмотра из одного приложения.
 
-**[Скачать 0.1.0](https://github.com/jeronimo701/NeonTorr/releases/tag/v0.1.0) · [Последний релиз](https://github.com/jeronimo701/NeonTorr/releases/latest) · [Что изменилось](CHANGELOG.md) · [Все проекты](https://jeronimo701.github.io/)**
+**[Скачать 0.7.2](https://github.com/jeronimo701/NeonTorr/releases/tag/v0.7.2) · [Последний релиз](https://github.com/jeronimo701/NeonTorr/releases/latest) · [Что изменилось](CHANGELOG.md) · [Все проекты](https://jeronimo701.github.io/)**
 
 | Требования | Версия | Пакет |
 |---|---|---|
-| Android 9+ (см. ограничения) | 0.1.0 · debug APK | `app.neon.torr` |
+| Android 9+ (см. ограничения) | 0.7.2 · debug APK | `app.neon.torr` |
 
 ## Что умеет
 
@@ -22,12 +22,13 @@
 
 **Возможности Neon.** Темы Orange/Deck, дорожки, субтитры, шейдеры, SMB/FTP/SFTP и режимы управления для телефона и TV.
 
-## Что нового
+## Что нового в 0.7.2
 
-- Первый публичный выпуск отдельного NeonTorr со встроенным TorrServer MatriX.151.
-- Добавлены запуск просмотра, выбор файла, библиотека и управление встроенным сервером из настроек и уведомления.
-- Приложение устанавливается рядом с обычным Neon Player: package ID `app.neon.torr`.
-- Включены исправления чтения ответов JacRed: Native/Jackett, сиды/пиры, размеры, метаданные и сортировка.
+- Добавлены подробные настройки встроенного TorrServer: буфер, предзагрузка, чтение вперёд, лимиты соединений и скоростей, отдача и параметры сети.
+- Настройки сохраняются без запуска сервера и применяются при следующем старте. Для немедленного применения остановите сервер и откройте раздачу снова.
+- Библиотека «Мои торренты» показывает карточки; удаление доступно кнопкой и долгим нажатием.
+- Открытие сохранённой раздачи ожидает метаданные до двух минут. Затем предзагрузка показывает фактический объём, процент, скорость и подключённых участников.
+- Отмена предзагрузки сохраняет запись в библиотеке. Локальное видео и открытие настроек не запускают встроенный сервер.
 
 ## Установка
 
@@ -35,9 +36,9 @@
 
 | Файл | Скачать |
 |---|---|
-| `NeonTorr-0.1.0-arm64-v8a.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.1.0/NeonTorr-0.1.0-arm64-v8a.apk) |
-| `NeonTorr-0.1.0-armeabi-v7a.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.1.0/NeonTorr-0.1.0-armeabi-v7a.apk) |
-| `NeonTorr-0.1.0-x86_64.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.1.0/NeonTorr-0.1.0-x86_64.apk) |
+| `NeonTorr-0.7.2-arm64-v8a.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.2/NeonTorr-0.7.2-arm64-v8a.apk) |
+| `NeonTorr-0.7.2-armeabi-v7a.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.2/NeonTorr-0.7.2-armeabi-v7a.apk) |
+| `NeonTorr-0.7.2-x86_64.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.2/NeonTorr-0.7.2-x86_64.apk) |
 
 Сборки подписаны отладочным сертификатом. Для обновления поверх прежней установки подпись должна совпадать. Контрольные суммы — `SHA256SUMS.txt` в релизе.
 
