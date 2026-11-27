@@ -1,9 +1,10 @@
 from pathlib import Path
-import hashlib,json,zipfile,xml.etree.ElementTree as ET
+import hashlib,json,zipfile,xml.etree.ElementTree as ET,re
 root=Path(__file__).resolve().parents[1]
-report={'neontorr':'0.1.0','neon_player':'0.3.8','server_apks':[]}
+version=re.search(r"versionName '([^']+)'",(root/'app/build.gradle').read_text()).group(1)
+report={'neontorr':version,'neon_player':'0.3.8','server_apks':[]}
 for asset in json.loads((root/'docs/TORRSERVER-MATRIX-BINARIES.json').read_text()):
- abi=asset['abi'];apk=root/f'dist/NeonTorr-0.1.0-{abi}.apk'
+ abi=asset['abi'];apk=root/f'dist/NeonTorr-{version}-{abi}.apk'
  with zipfile.ZipFile(apk) as z:
   server=z.read(f'lib/{abi}/libtorrserver.so')
   assert hashlib.sha256(server).hexdigest()==asset['sha256'],abi
@@ -22,7 +23,8 @@ for item in baseline['files']:
 allowed={'app/build.gradle','app/src/main/java/neon/androidplayer/MainActivity.kt','app/src/main/java/neon/androidplayer/NetworkClients.kt','ROADMAP.md','CHANGELOG.md'}
 assert set(changed)<=allowed,changed
 report['original_modified_baseline_files']=changed
-report['android35_x86_64']={'NeonTorr':'2 tests passed: EmbeddedTorrSmokeTest, JacRedContractTest','NeonPlayer':'1 test passed: JacRedContractTest'}
+report['android35_x86_64']={'NeonTorr':'4 EmbeddedTorrentWorkflowTest tests passed: settings/local video do not start server; Activity close kills owned process; saved torrent metadata reload and removal; no-peer preload cancellation preserves entry','NeonPlayer':'0.3.8: JacRedContractTest previously passed; not modified in 0.7.2 work'}
+report['not_verified_on_device']='ARM/TV; actual external torrent data buffering and playback'
 report['live_jacred_kp178707']='HTTP403; live results not verified'
-(root/'docs/BUILD-VERIFICATION-0.1.0.json').write_text(json.dumps(report,indent=2)+'\n')
+(root/f'docs/BUILD-VERIFICATION-{version}.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))
