@@ -11,11 +11,12 @@
 | Android 9+ (см. ограничения) | 0.7.6 · debug APK | `app.neon.torr` |
 
 
+
 ## Скриншоты
 
-NeonTorr 0.7.4 на эмуляторе Android 15 x86_64: главный экран и настройки. Это реальные снимки интерфейса приложения; воспроизведение внешней раздачи на физическом устройстве ими не подтверждается.
+NeonTorr 0.7.6 на чистом эмуляторе Android 15.
 
-<p><img src="docs/screenshots/home-0.7.6.png" alt="Главный экран NeonTorr 0.7.6" width="300"> <img src="docs/screenshots/settings-0.7.6.png" alt="Настройки NeonTorr 0.7.6" width="300"> </p>
+<img src="docs/screenshots/home-0.7.6.png" alt="NeonTorr 0.7.6 — главный экран" width="320">
 
 
 ## Что умеет
