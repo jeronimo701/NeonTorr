@@ -20,6 +20,12 @@ class PlayerEngine(private val context: Context) : MPVLib.EventObserver, MPVLib.
     val state = _state.asStateFlow()
     private var rawAspect=0.0
     private var rotation=0
+    private var sourceGeneration=0
+    private var explicitStop=false
+    private var terminalReported=false
+    @Volatile private var lastDiagnosticPrefix:String?=null
+    @Volatile internal var lastPlaybackDiagnostic:String?=null
+        private set
     private var created = false
     private var surface = false
     private var pending: Pair<String, String>? = null
@@ -75,13 +81,14 @@ class PlayerEngine(private val context: Context) : MPVLib.EventObserver, MPVLib.
         check(created)
         headers = requestHeaders
         lastGpuError = null;rawAspect=0.0;rotation=0
+        sourceGeneration++;explicitStop=false;terminalReported=false;lastDiagnosticPrefix=null;lastPlaybackDiagnostic=null
         _state.value = _state.value.copy(title = title, loaded = false, hasVideo=false, aspect=16.0/9, eof=false, position = 0.0, duration = 0.0, error = null)
         if (!surface) { pending = location to title; return }
         // Never retain source credentials for the next unrelated file.
         MPVLib.setPropertyString("http-header-fields", requestHeaders.entries.joinToString(",") { "${it.key}: ${it.value}" })
         MPVLib.command(arrayOf("loadfile", location, "replace")); MPVLib.setPropertyBoolean("pause", false)
     }
-    fun command(vararg values: String) { if (created) MPVLib.command(values) }
+    fun command(vararg values: String) { if(values.firstOrNull()=="stop"){explicitStop=true;sourceGeneration++};if (created) MPVLib.command(values) }
     fun property(name: String): String? = if (created) MPVLib.getPropertyString(name) else null
     fun togglePause() { if (created) MPVLib.setPropertyBoolean("pause", !_state.value.paused) }
     fun pause() { if (created) MPVLib.setPropertyBoolean("pause", true) }
@@ -110,19 +117,32 @@ class PlayerEngine(private val context: Context) : MPVLib.EventObserver, MPVLib.
             "speed" -> _state.value.copy(speed = value); else -> _state.value
         }
     } }
-    override fun event(eventId: Int) { if (eventId == MPVLib.MpvEvent.MPV_EVENT_FILE_LOADED) handler.post {
-        if (created) _state.value = _state.value.copy(loaded = true, error = null)
-    } }
+    override fun event(eventId: Int) {
+        if (eventId == MPVLib.MpvEvent.MPV_EVENT_FILE_LOADED) handler.post {
+            if (created) _state.value = _state.value.copy(loaded = true, error = null)
+        }
+        if(eventId==MPVLib.MpvEvent.MPV_EVENT_END_FILE){
+            val generation=sourceGeneration
+            handler.postDelayed({
+                // FFmpeg may log recoverable packet/decoder errors while a torrent is playing.
+                // Report only a failed, unloaded source, never a log line during active playback.
+                if(created&&generation==sourceGeneration&&!explicitStop&&!terminalReported&&lastDiagnosticPrefix!=null&&MPVLib.getPropertyBoolean("idle-active")==true&&!_state.value.eof){
+                    terminalReported=true
+                    _state.value=_state.value.copy(loaded=false,error=when{
+                        lastDiagnosticPrefix!!.startsWith("af")->"Не удалось продолжить воспроизведение: ошибка обработки звука. Сбрось аудиофильтры"
+                        lastDiagnosticPrefix!!.startsWith("vo/")->"Не удалось вывести видео. Попробуй отключить шейдеры и подсветку"
+                        else->"Не удалось открыть или продолжить видео. Проверь доступность источника и соединение"
+                    })
+                }
+            },350)
+        }
+    }
     override fun logMessage(prefix: String, level: Int, text: String) {
         if (text.contains("compiled without LittleCMS")) return // Optional colour-profile feature is not requested by this app.
         if (text.contains("Both surface and native_window are NULL")) return // MediaCodec probe can fall back successfully during surface changes.
         if (level <= MPVLib.MpvLogLevel.MPV_LOG_LEVEL_ERROR && prefix.startsWith("vo/")) lastGpuError = text.take(2000)
-        if (level <= MPVLib.MpvLogLevel.MPV_LOG_LEVEL_ERROR) handler.post {
-            if (created) _state.value = _state.value.copy(error = when {
-                prefix.startsWith("af") || text.contains("audio filter",true) -> "Ошибка обработки звука. Сбрось фильтры в настройках звука"
-                prefix.startsWith("vo/") || text.contains("shader", true) || text.contains("compile", true) -> "Ошибка GPU/шейдера. Отключи шейдеры и подсветку в настройках"
-                else -> "libmpv: ошибка ${prefix.take(40)}. Проверь источник, формат и подключение"
-            })
+        if (level <= MPVLib.MpvLogLevel.MPV_LOG_LEVEL_ERROR) {
+            lastDiagnosticPrefix=prefix.take(80);lastPlaybackDiagnostic=text.take(2000)
         }
     }
 }

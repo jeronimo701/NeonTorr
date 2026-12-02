@@ -11,6 +11,18 @@ import java.util.UUID
 
 /** Owns only the bundled child process. Never starts or terminates an external TorrServe. */
 object EmbeddedTorr {
+    private val externalReaders=java.util.concurrent.atomic.AtomicInteger()
+    internal fun hasExternalReader()=externalReaders.get()>0
+    fun retainExternal(remote:RemoteObject):RemoteObject {
+        externalReaders.incrementAndGet()
+        return object:RemoteObject {
+            private val closed=java.util.concurrent.atomic.AtomicBoolean()
+            override val size get()=remote.size
+            override val name get()=remote.name
+            override fun open(offset:Long)=remote.open(offset)
+            override fun close(){if(closed.compareAndSet(false,true))try{remote.close()}finally{externalReaders.decrementAndGet()}}
+        }
+    }
     const val PORT = 8098
     @Volatile var status = "Остановлен"
         internal set
@@ -57,7 +69,7 @@ class EmbeddedTorrService:Service() {
     private val guard=Any()
     @Volatile private var stopping=false
     private var child:java.lang.Process?=null
-    private val idle=Runnable{stopSelf()}
+    private val idle=object:Runnable{override fun run(){if(EmbeddedTorr.hasExternalReader()&&!stopping)handler.postDelayed(this,60_000)else stopSelf()}}
     override fun onBind(intent:Intent?)=null
     override fun onCreate(){
         super.onCreate()

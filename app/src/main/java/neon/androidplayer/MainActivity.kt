@@ -848,12 +848,12 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
         screen.rows(rows.map{DeckRow(it.substringBefore('\n'),it.substringAfter('\n',""))},{screen.dismiss();click(it)},{screen.dismiss();hold(it)})
         screen.show()
     }
-    private fun shareMedia(media:MediaRef){
+    private fun shareMedia(media:MediaRef,openOnly:Boolean=false){
         val uri=Uri.parse(media.uri)
         val source=runCatching{NetworkSource.read(media)}.getOrNull()
         if(source!=null){withSourceConnection(source.connection){c->
-            work("Передача сетевого файла",{SharedNetworkFiles.publish(this,media.title){if(c.type=="TorrServer")HttpRangeObject(c.torr().stream(source.hash,Sources.Entry(media.title,source.path,false,source.index)),media.title,c.torr().headers())else RemoteClients.file(c,RemoteEntry(media.title,source.path,false,media.bytes))}},source=c){shared->
-                val send=Intent(Intent.ACTION_SEND).apply{type="video/*";putExtra(Intent.EXTRA_STREAM,shared);clipData=ClipData.newRawUri(media.title,shared);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)}
+            work("Передача сетевого файла",{SharedNetworkFiles.publish(this,media.title){if(c.type=="TorrServer")HttpRangeObject(c.torr().stream(source.hash,Sources.Entry(media.title,source.path,false,source.index)),media.title,c.torr().headers()).let{if(EmbeddedTorr.owns(c))EmbeddedTorr.retainExternal(it)else it}else RemoteClients.file(c,RemoteEntry(media.title,source.path,false,media.bytes))}},source=c){shared->
+                val send=Intent(if(openOnly)Intent.ACTION_VIEW else Intent.ACTION_SEND).apply{if(openOnly)setDataAndType(shared,"video/*")else{type="video/*";putExtra(Intent.EXTRA_STREAM,shared)};clipData=ClipData.newRawUri(media.title,shared);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)}
                 runCatching{startActivity(Intent.createChooser(send,"Открыть в другом плеере"))}.onFailure{toast("Нет приложения для передачи")}
             }
         };return}
@@ -1190,12 +1190,44 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
         choose("API сервера",listOf("Native /api/v1.0/torrents","Jackett /api/v2.0/indexers/all/results")){prefs.edit().putBoolean("jackett",it==1).apply()}
     }}
     private var searchKey=""
-    private fun searchDialog(initial:String=""){if(viewing)leavePlayback();form("Поиск торрентов",listOf(Field("query","Название, kp123456, tt1234567 или ссылка",initial))){v->
-        val query=normalizeTorrentQuery(v.getValue("query"))
-        work("Поиск торрентов",{TorrentApi.search(prefs.getString("jac","https://jac.red")!!,searchKey,query,prefs.getBoolean("jackett",false))}){hits->
-            if(hits.isEmpty())toast("Ничего не найдено") else torrentResults(hits,query)
+    private fun searchDialog(initial:String=""){
+        if(viewing)leavePlayback()
+        val history=TorrentSearchHistory(this)
+        val column=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(dp(20),dp(8),dp(20),dp(8))}
+        val field=EditText(this).apply{hint="Название, код Кинопоиска / IMDb или ссылка";setText(initial);isSingleLine=true;inputType=InputType.TYPE_CLASS_TEXT;imeOptions=android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH}
+        column.addView(field,LinearLayout.LayoutParams(-1,-2))
+        val heading=deckText("Недавние запросы",14,muted=true).apply{setPadding(0,dp(16),0,dp(8))};column.addView(heading)
+        val recent=ListView(this).apply{divider=null;itemsCanFocus=true;setBackgroundColor(Color.TRANSPARENT)}
+        column.addView(recent,LinearLayout.LayoutParams(-1,minOf(dp(280),(deckArea()?.height()?:resources.displayMetrics.heightPixels)/3)))
+        val dialog=PlayerAlertBuilder(this).setTitle("Поиск торрентов").setView(column).setPositiveButton("Найти",null).setNeutralButton("Очистить историю",null).setNegativeButton("Отмена",null).create()
+        fun search(raw:String){
+            try {
+                if(operation?.isActive==true){toast("Дождись текущей операции");return}
+                val query=normalizeTorrentQuery(raw)
+                history.remember(query);dialog.dismiss()
+                work("Поиск торрентов",{TorrentApi.search(prefs.getString("jac","https://jac.red")!!,searchKey,query,prefs.getBoolean("jackett",false))}){hits->
+                    if(hits.isEmpty())toast("Ничего не найдено")else torrentResults(hits,query)
+                }
+            }catch(e:Exception){field.error=e.message?:"Проверь запрос";field.requestFocus()}
         }
-    }}
+        fun render(){
+            val entries=history.queries()
+            heading.text=if(entries.isEmpty())"Здесь появятся последние запросы"else "Недавние запросы · нажми для повторного поиска"
+            recent.visibility=if(entries.isEmpty())View.GONE else View.VISIBLE
+            recent.adapter=DeckRows(this,entries.map{query->DeckRow(query,actions=listOf("Удалить" to {history.remove(query);render()}))},{index->search(entries[index])},{index->field.setText(entries[index]);field.setSelection(field.length());field.requestFocus()})
+            dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.isEnabled=entries.isNotEmpty()
+        }
+        dialog.setOnShowListener{
+            dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener{search(field.text.toString())}
+            dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener{
+                PlayerAlertBuilder(this).setTitle("Очистить историю поиска?").setPositiveButton("Очистить"){_,_->history.clear();render()}.setNegativeButton("Отмена",null).show()
+            }
+            render()
+        }
+        field.setOnEditorActionListener{_,action,_->if(action==android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH){search(field.text.toString());true}else false}
+        dialog.show()
+    }
     private fun torrentResults(hits:List<TorrentHit>,query:String){
         val screen=DeckScreen(this,"Поиск торрентов",query)
         var order="seeds";var tracker:String?=null;var quality:String?=null
@@ -1210,7 +1242,7 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
         screen.action("Сортировка"){choose("Сортировка",listOf("Больше сидов","Больше пиров","Сначала новые","Недавно обновлённые","Больше размер","Меньше размер","Выше качество","По названию")){order=listOf("seeds","peers","date","updated","size","sizeAsc","quality","name")[it];render()}}
         screen.action("Качество"){val options=listOf("Все","2160","1080","720","480");choose("Качество видео",options){quality=options[it].takeIf{it!="Все"};render()}}
         screen.action("Трекер"){val options=listOf("Все трекеры")+hits.map{it.tracker}.filter{it.isNotBlank()}.distinct().sorted();choose("Трекер",options){tracker=options[it].takeIf{it!="Все трекеры"};render()}}
-        render();screen.show()
+        render();screen.show();if(tv())screen.focusFirstRow()
     }
     private fun torrentActions(hit:TorrentHit,selected:Int?=null,onPlaying:()->Unit = {}){
         fun execute(choice:Int){withTorr{c->
@@ -1287,7 +1319,7 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
                 fun external(row:JSONObject){runCatching{TorrentExports.reference(this,row)}.onSuccess{openTorrentWith(it,row.optString("title"))}.onFailure{errorDialog(it.message?:"Не удалось передать торрент")}}
                 screen.rows(rows.map{row->DeckRow(row.optString("title",row.optString("hash")),size(row.optLong("torrent_size",-1)),actions=listOf("Смотреть" to {watch(row)},"Открыть с помощью" to {external(row)},"Удалить" to {remove(row)}))},
                     {i->watch(rows[i])},{i->screen.dismiss();choose(rows[i].optString("title"),listOf("Выбрать файл","Открыть с помощью","Удалить раздачу")){when(it){0->watch(rows[i]);1->external(rows[i]);2->remove(rows[i])}}})
-                if(!screen.isShowing)screen.show()
+                if(!screen.isShowing)screen.show();if(tv())screen.focusFirstRow()
             }}
             screen.action("Обновить"){refresh()};refresh()
         }
@@ -1295,8 +1327,18 @@ class MainActivity:ComponentActivity(),DialogBoundsHost {
     private fun torrentFiles(c:Connection,summary:JSONObject,onSelected:()->Unit={}){
         val hash=summary.optString("hash");if(hash.isBlank()){errorDialog("TorrServer не сообщил hash торрента");return}
         torrentTask(c,hash,"Файлы торрента",{session,update->session.files(update)}){files->
-            choose("Выбери файл",files.map{it.label()}){index->onSelected();startQueue(files.map{f->NetworkSource(c,f.path(),hash,f.index()).media(f.label(),bytes=f.size())},index)}
+            val items=files.map{f->NetworkSource(c,f.path(),hash,f.index()).media(f.label(),bytes=f.size())}
+            val screen=DeckScreen(this,"Серии и файлы","«Смотреть» — в этом плеере · «Открыть в…» — в другом приложении")
+            fun watch(index:Int){screen.dismiss();onSelected();startQueue(items,index)}
+            screen.rows(items.mapIndexed{index,media->DeckRow(media.title,size(media.bytes),actions=listOf("Смотреть" to {watch(index)},"Открыть в…" to {openTorrentVideo(media)}))},{index->watch(index)})
+            screen.show();if(tv())screen.focusFirstRow()
         }
+    }
+    private fun openTorrentVideo(media:MediaRef){
+        val source=runCatching{NetworkSource.read(media)}.getOrNull()?:return
+        withSourceConnection(source.connection){c->ensureTorr(c){
+            torrentTask(c,source.hash,"Подготовка для другого плеера",{session,update->session.preload(Sources.Entry(media.title,source.path,false,source.index,media.bytes),update)}){shareMedia(media,true)}
+        }}
     }
     private fun <T> torrentTask(c:Connection,hash:String,title:String,task:suspend (TorrentPreparation,(TorrentLoading)->Unit)->T,done:(T)->Unit){
         if(operation?.isActive==true){toast("Дождись текущей операции");return}

@@ -23,6 +23,7 @@ internal class TorrentPreparation(private val connection:Connection,private val 
             update(info(s,"Получение метаданных и списка файлов"))
             val files=withContext(Dispatchers.IO){TorrentApi.files(connection,hash,s)}
             if(files.isNotEmpty())return files
+            check((s.optJSONArray("file_stats")?.length()?:0)==0){"В раздаче нет поддерживаемых видео- или аудиофайлов"}
             check(s.optInt("stat")!=4){"Раздача закрыта сервером. Попробуй открыть её снова"}
             check((System.nanoTime()-began)/1_000_000_000<120){"Метаданные пока не получены. Проверь наличие пиров и доступ к трекерам; раздача остаётся в «Моих торрентах»"}
             delay(1000)
@@ -31,6 +32,8 @@ internal class TorrentPreparation(private val connection:Connection,private val 
     }
     suspend fun preload(file:Sources.Entry,update:(TorrentLoading)->Unit) {
         check(!cancelled)
+        val settings=withContext(Dispatchers.IO){JSONObject(jsonHttp(connection.host+"/settings",JSONObject().put("action","get"),connection.torr().headers(),5000))}
+        if(settings.optInt("PreloadCache",12)<=0){update(TorrentLoading("Предзагрузка отключена на выбранном TorrServer · открываем видео"));return}
         update(TorrentLoading("Предзагрузка выбранного файла"))
         val response=AtomicReference<Result<JSONObject>?>(null)
         Thread({response.set(runCatching{
@@ -49,8 +52,8 @@ internal class TorrentPreparation(private val connection:Connection,private val 
             while(response.get()==null){
                 currentCoroutineContext().ensureActive()
                 val s=withContext(Dispatchers.IO){status()}
-                val state=info(s,"Предзагрузка выбранного файла")
-                update(if(file.size()>0&&state.target>file.size())state.copy(target=file.size())else state)
+                val state=info(s,"Предзагрузка выбранного файла").let{if(file.size()>0&&it.target>file.size())it.copy(target=file.size())else it}
+                update(if(state.percent==100)state.copy(phase="Завершение предзагрузки · проверка начала и конца файла")else state)
                 check((System.nanoTime()-began)/1_000_000_000<120){"Буфер не заполнился за 2 минуты. Проверь сидов, соединение и размер предзагрузки"}
                 delay(700)
             }

@@ -4,18 +4,18 @@
 
 Отдельный Android-плеер на libmpv со встроенным TorrServer MatriX.151: поиск, библиотека и запуск просмотра из одного приложения.
 
-**[Скачать 0.7.4](https://github.com/jeronimo701/NeonTorr/releases/tag/v0.7.4) · [Последний релиз](https://github.com/jeronimo701/NeonTorr/releases/latest) · [Что изменилось](CHANGELOG.md) · [Все проекты](https://jeronimo701.github.io/)**
+**[Скачать 0.7.6](https://github.com/jeronimo701/NeonTorr/releases/tag/v0.7.6) · [Последний релиз](https://github.com/jeronimo701/NeonTorr/releases/latest) · [Что изменилось](CHANGELOG.md) · [Все проекты](https://jeronimo701.github.io/)**
 
 | Требования | Версия | Пакет |
 |---|---|---|
-| Android 9+ (см. ограничения) | 0.7.4 · debug APK | `app.neon.torr` |
+| Android 9+ (см. ограничения) | 0.7.6 · debug APK | `app.neon.torr` |
 
 
 ## Скриншоты
 
 NeonTorr 0.7.4 на эмуляторе Android 15 x86_64: главный экран и настройки. Это реальные снимки интерфейса приложения; воспроизведение внешней раздачи на физическом устройстве ими не подтверждается.
 
-<p><img src="docs/screenshots/home-0.7.4.png" alt="Главный экран NeonTorr 0.7.4" width="300"> <img src="docs/screenshots/settings-0.7.4.png" alt="Настройки NeonTorr 0.7.4" width="300"> </p>
+<p><img src="docs/screenshots/home-0.7.6.png" alt="Главный экран NeonTorr 0.7.6" width="300"> <img src="docs/screenshots/settings-0.7.6.png" alt="Настройки NeonTorr 0.7.6" width="300"> </p>
 
 
 ## Что умеет
@@ -30,11 +30,13 @@ NeonTorr 0.7.4 на эмуляторе Android 15 x86_64: главный экр�
 
 **Возможности Neon.** Темы Orange/Deck, дорожки, субтитры, шейдеры, SMB/FTP/SFTP и режимы управления для телефона и TV.
 
-## Что нового в 0.7.4
+## Что нового в 0.7.6
 
-- В поиске и «Моих торрентах» добавлено «Открыть с помощью»: раздачу можно передать в другое приложение через системное меню Android.
-- Передаётся исходный magnet или файл .torrent. Для старых записей без исходника создаётся magnet по хешу раздачи.
-- Ссылки на видеопоток и учётные данные TorrServer в другое приложение не передаются.
+- Теперь у каждой серии есть отдельные кнопки «Смотреть» и «Открыть в…»: запуск внутри Neon и передача видеопотока другому плееру разделены.
+- Поиск запоминает последние 50 запросов на устройстве. Запрос можно повторить, изменить долгим нажатием, удалить отдельно или очистить историю целиком.
+- Добавлена заметная рамка фокуса пульта; исправлено нажатие на тело карточки, когда рядом есть кнопки.
+- Улучшены ожидание метаданных и предзагрузка; учитывается отключённый буфер внешнего сервера. Повторяющиеся восстанавливаемые сообщения декодера больше не заполняют экран ошибками.
+- Встроенный TorrServer продолжает работать, пока внешний плеер читает выбранную серию; явная остановка и закрытие задачи по-прежнему завершают сервер.
 
 ## Установка
 
@@ -42,9 +44,9 @@ NeonTorr 0.7.4 на эмуляторе Android 15 x86_64: главный экр�
 
 | Файл | Скачать |
 |---|---|
-| `NeonTorr-0.7.4-arm64-v8a.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.4/NeonTorr-0.7.4-arm64-v8a.apk) |
-| `NeonTorr-0.7.4-armeabi-v7a.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.4/NeonTorr-0.7.4-armeabi-v7a.apk) |
-| `NeonTorr-0.7.4-x86_64.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.4/NeonTorr-0.7.4-x86_64.apk) |
+| `NeonTorr-0.7.6-arm64-v8a.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.6/NeonTorr-0.7.6-arm64-v8a.apk) |
+| `NeonTorr-0.7.6-armeabi-v7a.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.6/NeonTorr-0.7.6-armeabi-v7a.apk) |
+| `NeonTorr-0.7.6-x86_64.apk` | [APK](https://github.com/jeronimo701/NeonTorr/releases/download/v0.7.6/NeonTorr-0.7.6-x86_64.apk) |
 
 Сборки подписаны отладочным сертификатом. Для обновления поверх прежней установки подпись должна совпадать. Контрольные суммы — `SHA256SUMS.txt` в релизе.
 

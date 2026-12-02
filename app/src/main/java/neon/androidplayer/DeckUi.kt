@@ -17,10 +17,11 @@ import androidx.core.view.WindowInsetsCompat
 internal val DECK_BG get()=AppAppearance.background
 internal val DECK_MUTED get()=AppAppearance.muted
 internal fun Context.deckSurface(active:Boolean=false):android.graphics.drawable.Drawable {
-    fun shape(color:Int,stroke:Int)=GradientDrawable().apply{setColor(color);cornerRadius=dp(14).toFloat();setStroke(dp(1),stroke)}
+    fun shape(color:Int,stroke:Int,width:Int=1)=GradientDrawable().apply{setColor(color);cornerRadius=dp(14).toFloat();setStroke(dp(width),stroke)}
     return StateListDrawable().apply {
-        addState(intArrayOf(android.R.attr.state_pressed),shape(AppAppearance.pressed,ACCENT))
-        addState(intArrayOf(android.R.attr.state_focused),shape(AppAppearance.pressed,ACCENT))
+        addState(intArrayOf(android.R.attr.state_focused),shape(AppAppearance.pressed,ACCENT,3))
+        addState(intArrayOf(android.R.attr.state_activated),shape(AppAppearance.pressed,ACCENT,3))
+        addState(intArrayOf(android.R.attr.state_pressed),shape(AppAppearance.pressed,ACCENT,2))
         addState(intArrayOf(),shape(if(active)AppAppearance.selected else AppAppearance.surface,if(active)ACCENT else AppAppearance.stroke))
     }
 }
@@ -37,7 +38,16 @@ internal fun Context.deckButton(title:String,primary:Boolean=false,action:()->Un
 internal data class DeckRow(val title:String,val detail:String="",val badge:String="",val actions:List<Pair<String,()->Unit>> = emptyList(),val selected:Boolean=false,val previewStyle:String?=null,val iconDrawable:Int?=null,val section:Boolean=false)
 
 /** Virtualized readable rows: never construct hundreds of offscreen result cards. */
-internal class DeckRows(private val context:Context,private val rows:List<DeckRow>):BaseAdapter() {
+internal class DeckFocusCard(context:Context):FrameLayout(context){
+    private var card:View?=null
+    fun bind(view:View){card=view;refreshFocus()}
+    private fun refreshFocus(){card?.isActivated=hasFocus()||(isSelected&&(parent as?ListView)?.isFocused==true)}
+    override fun requestChildFocus(child:View,focused:View){super.requestChildFocus(child,focused);refreshFocus()}
+    override fun clearChildFocus(child:View){super.clearChildFocus(child);post{refreshFocus()}}
+    override fun setSelected(selected:Boolean){super.setSelected(selected);post{refreshFocus()}}
+    override fun onFocusChanged(gainFocus:Boolean,direction:Int,previous:android.graphics.Rect?){super.onFocusChanged(gainFocus,direction,previous);refreshFocus()}
+}
+internal class DeckRows(private val context:Context,private val rows:List<DeckRow>,private val click:((Int)->Unit)?=null,private val hold:((Int)->Unit)?=null):BaseAdapter() {
     override fun areAllItemsEnabled()=false
     override fun isEnabled(position:Int)=!rows[position].section
     override fun getCount()=rows.size
@@ -50,8 +60,11 @@ internal class DeckRows(private val context:Context,private val rows:List<DeckRo
             addView(View(context).apply{setBackgroundColor(AppAppearance.stroke)},LinearLayout.LayoutParams(-1,context.dp(1)))
             addView(context.deckText(row.title,13,muted=true,bold=true).apply{setPadding(0,context.dp(12),0,0)})
         }
-        val outer=(convert as? FrameLayout)?:FrameLayout(context)
+        val outer=(convert as? DeckFocusCard)?:DeckFocusCard(context)
         outer.removeAllViews();outer.setPadding(0,context.dp(5),0,context.dp(5))
+        outer.isFocusable=true;outer.descendantFocusability=ViewGroup.FOCUS_BEFORE_DESCENDANTS
+        outer.setOnClickListener{if(click!=null)click.invoke(position)else(parent as?ListView)?.performItemClick(outer,position,position.toLong())}
+        outer.setOnLongClickListener(if(hold==null)null else View.OnLongClickListener{hold.invoke(position);true});outer.isLongClickable=hold!=null
         val content=LinearLayout(context).apply{orientation=LinearLayout.VERTICAL;background=context.deckSurface(row.selected||row.badge in listOf("Выбрано","Выбрана","Применён","Используется"));isSelected=row.selected;setPadding(context.dp(16),context.dp(14),context.dp(16),context.dp(14))}
         row.iconDrawable?.let{content.addView(ImageView(context).apply{setImageResource(it);contentDescription=row.title;scaleType=ImageView.ScaleType.FIT_CENTER},LinearLayout.LayoutParams(context.dp(80),context.dp(80)).apply{bottomMargin=context.dp(8)})}
         row.previewStyle?.let{content.addView(IconFamilyPreview(context,it),LinearLayout.LayoutParams(-1,context.dp(96)))}
@@ -63,7 +76,7 @@ internal class DeckRows(private val context:Context,private val rows:List<DeckRo
             row.actions.forEachIndexed {index,(label,action)->actions.addView(context.deckButton(label,index==0,action),LinearLayout.LayoutParams(0,-2,1f).apply{if(index>0)leftMargin=context.dp(8)})}
             content.addView(actions)
         }
-        outer.addView(content,FrameLayout.LayoutParams(-1,-2));return outer
+        outer.addView(content,FrameLayout.LayoutParams(-1,-2));outer.bind(content);return outer
     }
 }
 
@@ -95,11 +108,12 @@ internal class DeckScreen(context:Context,title:String,subtitle:String="",val si
         for(i in 0 until toolbar.childCount)toolbar.getChildAt(i).takeIf{it is TextView && it!=heading}?.let{it.background=context.deckSurface()}
     }
     fun rows(rows:List<DeckRow>,click:((Int)->Unit)?=null,hold:((Int)->Unit)?=null){
-        list.adapter=DeckRows(context,rows)
+        list.adapter=DeckRows(context,rows,click,hold)
         list.setOnItemClickListener{_,_,position,_->click?.invoke(position)}
         list.setOnItemLongClickListener{_,_,position,_->if(hold==null)false else {hold(position);true}}
     }
     fun action(title:String,primary:Boolean=false,click:()->Unit){actions.addView(context.deckButton(title,primary,click),LinearLayout.LayoutParams(0,-2,1f).apply{rightMargin=context.dp(5)})}
+    fun focusFirstRow(){list.post{if(list.count>0){list.setSelection(0);list.getChildAt(0)?.requestFocus()?:list.requestFocus()}}}
     @Deprecated("Android dialog compatibility")
     override fun onBackPressed(){navigateBack?.invoke()?:super.onBackPressed()}
     fun applyBounds(){window?.let{w->
